@@ -20,7 +20,7 @@ import urllib.request
 from collections import OrderedDict
 from pathlib import Path
 
-PACOTES = ["datacaged"]
+PACOTES = ["datacaged", "contabilidados"]
 INICIO = "2020-01-01"
 API = "https://cranlogs.r-pkg.org/downloads"
 DESTINO = Path("producao-tecnica/dados")

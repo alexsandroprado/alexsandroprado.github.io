@@ -2324,3 +2324,6 @@ header.headroom--pinned { opacity: 1; }
 @media (max-width: 335px) {
   .navbar-brand .navbar-title { font-size: 0.66rem; letter-spacing: 0 !important; }
 }
+
+// Células OJS com código oculto: esconde também o botão de copiar que sobrava
+.code-copy-outer-scaffold:has(> .sourceCode.hidden) { display: none; }

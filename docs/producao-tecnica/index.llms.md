@@ -52,6 +52,20 @@ remotes::install_github("contabilidados/cntdd")
 
 [ Repositório](https://github.com/contabilidados/cntdd) [ Documentação](https://contabilidados.com.br/cntdd/)
 
+CRANv0.1.4licençaGPL-3[DOI10.32614/CRAN.package.contabilidados](https://doi.org/10.32614/CRAN.package.contabilidados)
+
+Software/AplicativoAbrangência nacional
+
+### contabilidados
+
+Pacote R do projeto contabiliDados (UFERSA), publicado no CRAN em novembro de 2026, em coautoria com Kléber Formiga Miranda (mantenedor) e Yuri Gomes Paiva Azevedo. A partir de uma única base de dados contábeis, o pacote gera múltiplas análises financeiras: (i) indicadores de liquidez, rentabilidade, atividade e estrutura de capital; (ii) medidas de desempenho; e (iii) custo de capital, com nomes de colunas personalizáveis. Os indicadores seguem a literatura de análise de demonstrações contábeis, como Penman (2013). A contribuição do autor inclui a função de consulta de dados cadastrais por CNPJ (`cntdd_consultaCNPJ`), além da revisão do pacote.
+
+``` r
+install.packages("contabilidados")
+```
+
+[ Página no CRAN](https://CRAN.R-project.org/package=contabilidados)
+
 [![Tela inicial do Painel do Mercado de Trabalho do GECOMT, com taxa de desocupação, pessoas ocupadas e saldo de empregos formais](../images/painel-gecomt.webp)](https://gecomt.github.io/dashboard/)
 
 atualizaçãosemanalfontesPNAD Contínua · Novo CAGED · RAISfeito comQuarto · R

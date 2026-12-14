@@ -35,6 +35,7 @@ install.packages("datacaged")
 //| echo: false
 cran = FileAttachment("dados/cran_downloads.csv").csv()
 cranDatacaged = cran.find(d => d.pacote === "datacaged")
+cranContab = cran.find(d => d.pacote === "contabilidados")
 fmtInt = new Intl.NumberFormat("pt-BR")
 fmtMes = (s) => ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][+s.slice(5, 7) - 1] + "/" + s.slice(0, 4)
 fmtDia = (s) => s.split("-").reverse().join("/")
@@ -92,6 +93,37 @@ remotes::install_github("contabilidados/cntdd")
 ```
 
 [<i class="bi bi-github"></i> Repositório](https://github.com/contabilidados/cntdd){.pt-btn} [<i class="bi bi-book"></i> Documentação](https://contabilidados.com.br/cntdd/){.pt-btn}
+:::
+
+::: {.pt-card .pt-card-largo #contabilidados}
+```{=html}
+<div class="pt-cab">
+  <span class="pt-hex pt-hex-icone" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+  <div class="pt-cab-txt">
+    <div class="pt-selos"><span class="pt-selo selo-cran"><span>CRAN</span><span>v0.1.4</span></span><span class="pt-selo"><span>licença</span><span>GPL-3</span></span><a href="https://doi.org/10.32614/CRAN.package.contabilidados" class="pt-selo-link"><span class="pt-selo selo-doi"><span>DOI</span><span>10.32614/CRAN.package.contabilidados</span></span></a></div>
+    <div class="pt-tipos"><span class="tipo-capes">Software/Aplicativo</span><span class="tipo-capes tipo-neutro">Abrangência nacional</span></div>
+  </div>
+</div>
+```
+
+### contabilidados
+
+Pacote R do projeto contabiliDados (UFERSA), publicado no CRAN em novembro de 2026, em coautoria com Kléber Formiga Miranda (mantenedor) e Yuri Gomes Paiva Azevedo. A partir de uma única base de dados contábeis, o pacote gera múltiplas análises financeiras: (i) indicadores de liquidez, rentabilidade, atividade e estrutura de capital; (ii) medidas de desempenho; e (iii) custo de capital, com nomes de colunas personalizáveis. Os indicadores seguem a literatura de análise de demonstrações contábeis, como Penman (2013). A contribuição do autor inclui a função de consulta de dados cadastrais por CNPJ (`cntdd_consultaCNPJ`), além da revisão do pacote.
+
+```r
+install.packages("contabilidados")
+```
+
+```{ojs}
+//| echo: false
+html`<div class="downloads-cran">
+  <div class="dl-item"><span class="dl-valor">${fmtInt.format(+cranContab.total)}</span><span class="dl-rotulo">downloads desde ${fmtMes(cranContab.primeiro_mes)}</span></div>
+  <div class="dl-item"><span class="dl-valor">${fmtInt.format(+cranContab.ultimos_30_dias)}</span><span class="dl-rotulo">nos últimos 30 dias</span></div>
+  <div class="dl-fonte">Espelho do CRAN mantido pela Posit, via cranlogs · atualizado em ${fmtDia(cranContab.atualizado_em)}</div>
+</div>`
+```
+
+[<i class="bi bi-box-seam"></i> Página no CRAN](https://CRAN.R-project.org/package=contabilidados){.pt-btn}
 :::
 
 ::: {.pt-card .pt-card-largo .pt-card-painel #painel-gecomt}
