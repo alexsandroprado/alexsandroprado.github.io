@@ -41,12 +41,21 @@ about:
     - icon: ai-wos
       text: Web of Science
       href: https://www.webofscience.com/wos/author/record/2370799
+    - icon: journals
+      text: OpenAlex
+      href: https://openalex.org/A5033239447
+    - icon: ai-researchgate
+      text: ResearchGate
+      href: https://www.researchgate.net/profile/Alexsandro-Prado
     - icon: bank
       text: SIGAA/UFERSA
       href: https://sigaa.ufersa.edu.br/sigaa/public/docente/portal.jsf?siape=1987186
     - icon: github
       text: GitHub
       href: https://github.com/alexsandroprado
+    - icon: hf
+      text: Hugging Face
+      href: https://huggingface.co/alexsandroprado
     - icon: linkedin
       text: LinkedIn
       href: https://www.linkedin.com/in/alexsandroprado/
