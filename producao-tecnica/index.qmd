@@ -98,7 +98,7 @@ remotes::install_github("contabilidados/cntdd")
 ::: {.pt-card .pt-card-largo #contabilidados}
 ```{=html}
 <div class="pt-cab">
-  <span class="pt-hex pt-hex-icone" aria-hidden="true"><i class="bi bi-graph-up-arrow"></i></span>
+  <img class="pt-hex" src="../images/hex/contabilidados.png" alt="Logo hexagonal do pacote contabilidados" width="96" height="111">
   <div class="pt-cab-txt">
     <div class="pt-selos"><span class="pt-selo selo-cran"><span>CRAN</span><span>v0.1.4</span></span><span class="pt-selo"><span>licença</span><span>GPL-3</span></span><a href="https://doi.org/10.32614/CRAN.package.contabilidados" class="pt-selo-link"><span class="pt-selo selo-doi"><span>DOI</span><span>10.32614/CRAN.package.contabilidados</span></span></a></div>
     <div class="pt-tipos"><span class="tipo-capes">Software/Aplicativo</span><span class="tipo-capes tipo-neutro">Abrangência nacional</span></div>

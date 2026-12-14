@@ -52,6 +52,8 @@ remotes::install_github("contabilidados/cntdd")
 
 [ Repositório](https://github.com/contabilidados/cntdd) [ Documentação](https://contabilidados.com.br/cntdd/)
 
+![Logo hexagonal do pacote contabilidados](../images/hex/contabilidados.png)
+
 CRANv0.1.4licençaGPL-3[DOI10.32614/CRAN.package.contabilidados](https://doi.org/10.32614/CRAN.package.contabilidados)
 
 Software/AplicativoAbrangência nacional
