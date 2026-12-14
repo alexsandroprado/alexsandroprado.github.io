@@ -2094,32 +2094,6 @@ main.content > #title-block-header {
     &.active { color: #0f172a !important; box-shadow: 0 0 0 3px rgba(94, 196, 220, 0.3); }
   }
 
-  // Busca como botão com atalho visível
-  .navbar #quarto-search,
-  .navbar #quarto-search .aa-Autocomplete { width: auto !important; }
-  .navbar #quarto-search { margin-left: 0.4rem; }
-
-  .navbar #quarto-search .aa-DetachedSearchButton {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    width: auto;
-    padding: 0.28rem 0.45rem 0.28rem 0.7rem;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.04);
-    transition: border-color 0.15s, background 0.15s;
-
-    &:hover { border-color: #5ec4dc; background: rgba(94, 196, 220, 0.08); }
-
-    &::after {
-      content: "Buscar  /";
-      white-space: pre;
-      font-family: var(--ap-mono);
-      font-size: 0.72rem;
-      color: #aab6c8;
-    }
-  }
 }
 
 .blog-rss {
@@ -2281,4 +2255,37 @@ main.content h2,
 }
 @media (max-width: 575px) {
   .navbar-brand .navbar-title { font-size: 1rem; }
+}
+
+// Ícones à direita da barra (RSS, LinkedIn, YouTube, GitHub), alternador e busca:
+// discretos, em cinza, acendendo ao passar o mouse
+.navbar .navbar-nav .nav-link > .bi:only-child,
+.navbar .navbar-nav .nav-link .bi.bi-rss,
+.navbar .navbar-nav .nav-link .bi.bi-linkedin,
+.navbar .navbar-nav .nav-link .bi.bi-youtube,
+.navbar .navbar-nav .nav-link .bi.bi-github {
+  color: #8a97ab;
+  font-size: 1.12rem;
+  transition: color 0.15s;
+}
+.navbar .navbar-nav .nav-link:hover .bi { color: #ffffff; }
+
+@media (min-width: 992px) {
+  .navbar .navbar-nav.ms-auto .nav-item.compact .nav-link { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+}
+
+.navbar .quarto-navbar-tools .quarto-color-scheme-toggle .bi,
+.navbar .quarto-navbar-tools .bi { color: #8a97ab; }
+.navbar .quarto-navbar-tools a:hover .bi { color: #ffffff; }
+
+.navbar #quarto-search .aa-DetachedSearchButton {
+  border: 0;
+  background: transparent;
+  .aa-SubmitIcon { color: #8a97ab; width: 22px; height: 22px; }
+  &:hover .aa-SubmitIcon { color: #ffffff; }
+}
+
+@media (min-width: 992px) {
+  .navbar .navbar-nav { align-items: center; }
+  .navbar .navbar-nav .nav-link.nav-destaque { margin-right: 0.35rem; }
 }

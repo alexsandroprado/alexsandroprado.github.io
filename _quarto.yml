@@ -84,6 +84,18 @@ website:
     right:
       - href: parcerias/index.qmd
         text: Parcerias
+      - icon: rss
+        href: blog/index.xml
+        aria-label: RSS do blog
+      - icon: linkedin
+        href: https://www.linkedin.com/in/alexsandroprado/
+        aria-label: LinkedIn
+      - icon: youtube
+        href: https://www.youtube.com/@profalexsandroprado
+        aria-label: YouTube
+      - icon: github
+        href: https://github.com/alexsandroprado
+        aria-label: GitHub
 
   page-footer:
     left: "<span class=\"marca-rodape\">Alexsandro <span class=\"nome-destaque\">Prado</span></span><br>Professor Adjunto · Ciências Contábeis da UFERSA"
