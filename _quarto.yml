@@ -53,7 +53,7 @@ website:
     type: overlay
   navbar:
     logo: images/marca.svg
-    logo-alt: "Marca de Alexsandro Prado: conta T com barras crescentes"
+    logo-alt: "Marca de Alexsandro Prado: letra A formada por uma curva normal"
     left:
       - href: blog/index.qmd
         text: Blog

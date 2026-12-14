@@ -554,7 +554,7 @@ font-style: inherit;">"Saldo (admissões menos desligamentos)"</span>)</span>
 <span id="cb13-8">plt.tight_layout()</span>
 <span id="cb13-9">plt.show()</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-regioes" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil.">
+<div id="fig-regioes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil." loading="lazy">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-regioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/datacaged-python/index_files/figure-html/fig-regioes-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil." width="672">
 </div>
@@ -904,7 +904,7 @@ font-style: inherit;">"top"</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">)</span></span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-contadores" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais.">
+<div id="fig-contadores" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais." loading="lazy">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-contadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/datacaged-python/index_files/figure-html/fig-contadores-3.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais." width="672">
 </div>
@@ -1231,7 +1231,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 <p>A Figura&nbsp;1 apresenta o saldo mensal de empregos formais no Rio Grande do Norte calculado exatamente com esse procedimento. Os mesmos dados alimentam os <a href="../../../producao-tecnica/index.html#indicadores">indicadores do emprego formal</a> publicados neste site, atualizados automaticamente a cada nova divulgação do MTE.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-saldo-rn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras do saldo mensal de empregos formais no Rio Grande do Norte de janeiro de 2024 a setembro de 2026, com saldos positivos na maior parte dos meses, picos entre julho e setembro e saldos negativos em dezembro e em alguns meses do início do ano." loading="lazy">
+<div id="fig-saldo-rn" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de barras do saldo mensal de empregos formais no Rio Grande do Norte de janeiro de 2024 a setembro de 2026, com saldos positivos na maior parte dos meses, picos entre julho e setembro e saldos negativos em dezembro e em alguns meses do início do ano.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-saldo-rn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/datacaged-tutorial/index_files/figure-html/fig-saldo-rn-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de barras do saldo mensal de empregos formais no Rio Grande do Norte de janeiro de 2024 a setembro de 2026, com saldos positivos na maior parte dos meses, picos entre julho e setembro e saldos negativos em dezembro e em alguns meses do início do ano." width="672">
 </div>
