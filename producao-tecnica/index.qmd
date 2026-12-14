@@ -74,7 +74,7 @@ pak::pak("gecomt/datarais")
 ::: {.pt-card}
 ```{=html}
 <div class="pt-cab">
-  <span class="pt-hex pt-hex-icone" aria-hidden="true"><i class="bi bi-calculator"></i></span>
+  <img class="pt-hex" src="../images/hex/cntdd.svg" alt="Logo hexagonal do pacote cntdd (contabiliDados)" width="96" height="111">
   <div class="pt-cab-txt">
     <div class="pt-selos"><span class="pt-selo selo-inpi"><span>INPI</span><span>BR512024004498-1</span></span><span class="pt-selo selo-dev"><span>GitHub</span><span>v1.0.0</span></span><span class="pt-selo"><span>funções</span><span>50+</span></span><span class="pt-selo"><span>licença</span><span>MIT</span></span></div>
     <div class="pt-tipos"><span class="tipo-capes">Software/Aplicativo</span><span class="tipo-capes tipo-neutro">Registro no INPI</span></div>

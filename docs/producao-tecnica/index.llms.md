@@ -35,6 +35,8 @@ pak::pak("gecomt/datarais")
 
 [ Repositório](https://github.com/gecomt/datarais)
 
+![Logo hexagonal do pacote cntdd (contabiliDados)](../images/hex/cntdd.svg)
+
 INPIBR512024004498-1GitHubv1.0.0funções50+licençaMIT
 
 Software/AplicativoRegistro no INPI
