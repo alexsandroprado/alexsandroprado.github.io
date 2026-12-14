@@ -2013,7 +2013,10 @@ main.content > #title-block-header {
 
 // ── Navegação moderna: menus com descrição, barra translúcida, busca e CTA ──
 #quarto-header {
-  transition: box-shadow 0.2s ease;
+  // Ao ocultar/mostrar durante a rolagem: deslize suave com leve esmaecimento
+  transition: transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.42s ease,
+              box-shadow 0.2s ease;
 
   .navbar { transition: padding 0.2s ease, background-color 0.2s ease; }
 
@@ -2325,4 +2328,15 @@ main.content h2,
   .navbar .navbar-nav.ms-auto .nav-link:has(.bi-linkedin),
   .navbar .navbar-nav.ms-auto .nav-link:has(.bi-youtube),
   .navbar .navbar-nav.ms-auto .nav-link:has(.bi-github) { display: none; }
+}
+
+// Navbar que se oculta ao rolar: movimento suave (o padrão era linear e curto)
+header.headroom--unpinned { opacity: 0; }
+header.headroom--pinned { opacity: 1; }
+.headroom-target {
+  transition: top 0.42s cubic-bezier(0.22, 0.61, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #quarto-header, .headroom-target { transition: none !important; }
 }
