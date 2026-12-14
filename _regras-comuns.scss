@@ -2327,3 +2327,16 @@ header.headroom--pinned { opacity: 1; }
 
 // Células OJS com código oculto: esconde também o botão de copiar que sobrava
 .code-copy-outer-scaffold:has(> .sourceCode.hidden) { display: none; }
+
+// Foto da página inicial mais contida (no celular não ocupa a largura toda)
+.quarto-about-trestles .about-entity .about-image {
+  max-width: 220px;
+}
+@media (max-width: 767px) {
+  .quarto-about-trestles .about-entity .about-image {
+    width: 150px !important;
+    height: 150px !important;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
