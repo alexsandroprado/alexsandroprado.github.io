@@ -18,6 +18,9 @@ $ap-accent:  #5ec4dc;
 $ap-muted:   #94a3b8;
 $ap-border:  #1e293b;
 $ap-soft:    #111a2b;
+$ap-ink:     #f1f5f9;
+$ap-grid:    #334155;
+$ap-navy:    #0f172a;
 
 $body-bg:          #0b1220;
 $body-color:       #cbd5e1;
@@ -39,6 +42,9 @@ $code-color:    #f9a8d4;
 $code-block-bg: #0b1220;
 
 /*-- scss:rules --*/
+
+@import "regras-comuns";
+
 
 :root {
   --ap-ink:    #f1f5f9;
