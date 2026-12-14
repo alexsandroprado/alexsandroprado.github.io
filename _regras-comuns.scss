@@ -2206,23 +2206,33 @@ main.content h2,
   .navbar .navbar-title { font-size: 0.98rem; }
 }
 
-// Nome marcante: Sora 800, sobrenome em azul-claro (barra e rodapé)
+// Barra em Ubuntu; nome com contraste: "Alexsandro" fino e "Prado" em negrito azul-claro
+.navbar .nav-link,
+.navbar .dropdown-item {
+  font-family: "Ubuntu", "Inter", sans-serif !important;
+  letter-spacing: 0 !important;
+}
+.navbar .nav-link { font-weight: 500 !important; font-size: 0.95rem !important; }
+.navbar .dropdown-item .dd-desc { font-family: "Inter", sans-serif; }
+
 .navbar-brand .navbar-title,
 .nav-footer .marca-rodape {
-  font-family: "Sora", "Space Grotesk", "Inter", sans-serif !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.035em !important;
+  font-family: "Ubuntu", "Inter", sans-serif !important;
+  font-weight: 300 !important;
+  letter-spacing: 0 !important;
 }
+.navbar-brand .navbar-title { font-size: 1.28rem; color: #f1f5f9; }
+.nav-footer .marca-rodape { font-size: 1.1rem; color: #e2e8f0; }
 
-.navbar-brand .navbar-title { font-size: 1.12rem; }
 .navbar .nome-destaque,
-.nav-footer .nome-destaque { color: #5ec4dc; }
+.nav-footer .nome-destaque { color: #5ec4dc; font-weight: 700; }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {
-  .navbar-brand .navbar-title { font-size: 1.02rem; }
+  .navbar-brand .navbar-title { font-size: 1.14rem; }
+  .navbar .nav-link { font-size: 0.92rem !important; }
 }
 @media (max-width: 575px) {
-  .navbar-brand .navbar-title { font-size: 1rem; }
+  .navbar-brand .navbar-title { font-size: 1.02rem; }
 }
 
 // Ícones à direita da barra (RSS, LinkedIn, YouTube, GitHub), alternador e busca:
@@ -2289,4 +2299,15 @@ header.headroom--pinned { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   #quarto-header, .headroom-target { transition: none !important; }
+}
+
+@media (max-width: 400px) {
+  .navbar-brand-container { max-width: calc(100% - 100px) !important; }
+  .navbar-brand .navbar-title { font-size: 0.88rem; }
+  .navbar-brand .navbar-logo { max-height: 22px; margin-right: 0.1rem; }
+}
+
+@media (max-width: 340px) {
+  .navbar-brand-container { max-width: calc(100% - 115px) !important; }
+  .navbar-brand .navbar-logo { display: none; }
 }
