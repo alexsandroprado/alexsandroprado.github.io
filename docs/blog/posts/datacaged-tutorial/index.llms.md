@@ -57,7 +57,7 @@ DBI::dbDisconnect(con, shutdown = TRUE)
 
 ## Um exemplo de resultado
 
-A [Figura 1](#fig-saldo-rn) apresenta o saldo mensal de empregos formais no Rio Grande do Norte calculado exatamente com esse procedimento. Os mesmos dados alimentam os [indicadores do emprego formal](../../../producao-tecnica/index.llms.md#indicadores) publicados neste site, atualizados automaticamente a cada nova divulgação do MTE.
+A [Figura 1](#fig-saldo-rn) apresenta o saldo mensal de empregos formais no Rio Grande do Norte calculado exatamente com esse procedimento. Os mesmos dados alimentam o [Painel do Mercado de Trabalho](../../../producao-tecnica/index.llms.md#painel-gecomt) do GECOMT, atualizado automaticamente toda semana.
 
 ![Gráfico de barras do saldo mensal de empregos formais no Rio Grande do Norte de janeiro de 2024 a setembro de 2026, com saldos positivos na maior parte dos meses, picos entre julho e setembro e saldos negativos em dezembro e em alguns meses do início do ano.](index_files/figure-html/fig-saldo-rn-1.png)
 

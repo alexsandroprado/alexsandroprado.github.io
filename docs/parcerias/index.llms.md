@@ -44,8 +44,7 @@ Para equipes técnicas, escritórios e órgãos públicos
 
 Os materiais a seguir estão publicados neste site e mostram, em pequena escala, o tipo de resultado de uma parceria:
 
-- **[Indicadores do emprego formal](../producao-tecnica/index.llms.md#indicadores):** painel mensal de admissões, desligamentos e saldo para Brasil, Rio Grande do Norte e Mossoró, atualizado automaticamente.
-- **[Mercado de trabalho contábil](../producao-tecnica/index.llms.md#contabil):** recorte por ocupação (contador, auditor, perito, técnico e auxiliar de contabilidade), com salário médio de admissão por ano.
+- **[Painel do Mercado de Trabalho](../producao-tecnica/index.llms.md#painel-gecomt):** indicadores da PNAD Contínua, do Novo CAGED e da RAIS, com recorte dos profissionais contábeis, atualizados automaticamente toda semana.
 - **[Segmentos de listagem da B3](../producao-tecnica/index.llms.md#segmentos-b3):** base de dados de 602 companhias abertas, construída e conferida documento a documento.
 - **[Blog](../blog/index.llms.md):** textos sobre análise de dados aplicada à contabilidade, como previsão de receita e tratamento de problemas econométricos.
 

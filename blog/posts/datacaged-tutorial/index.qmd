@@ -75,7 +75,7 @@ DBI::dbDisconnect(con, shutdown = TRUE)
 
 ## Um exemplo de resultado
 
-A @fig-saldo-rn apresenta o saldo mensal de empregos formais no Rio Grande do Norte calculado exatamente com esse procedimento. Os mesmos dados alimentam os [indicadores do emprego formal](/producao-tecnica/index.qmd#indicadores) publicados neste site, atualizados automaticamente a cada nova divulgação do MTE.
+A @fig-saldo-rn apresenta o saldo mensal de empregos formais no Rio Grande do Norte calculado exatamente com esse procedimento. Os mesmos dados alimentam o [Painel do Mercado de Trabalho](/producao-tecnica/index.qmd#painel-gecomt) do GECOMT, atualizado automaticamente toda semana.
 
 ```{r}
 #| label: fig-saldo-rn

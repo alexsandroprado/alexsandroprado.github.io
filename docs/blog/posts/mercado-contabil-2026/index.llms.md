@@ -40,7 +40,7 @@ Por outro lado, o salário de admissão dos auditores recuou 17,0% em 2026, de R
 
 ## Diferenças regionais
 
-No Nordeste, o salário médio de admissão dos contadores foi de R\$ 3.896 em 2026, o equivalente a 72,1% da média nacional, e no Rio Grande do Norte, de R\$ 3.714 (68,7% da média nacional). Ainda assim, o número de admissões de contadores no Nordeste cresceu 11,7% em relação a 2025, ritmo superior ao observado no país. Os recortes regionais e mensais, atualizados a cada divulgação do Ministério do Trabalho e Emprego (MTE), podem ser consultados nos [indicadores do mercado de trabalho contábil](../../../producao-tecnica/index.llms.md#contabil).
+No Nordeste, o salário médio de admissão dos contadores foi de R\$ 3.896 em 2026, o equivalente a 72,1% da média nacional, e no Rio Grande do Norte, de R\$ 3.714 (68,7% da média nacional). Ainda assim, o número de admissões de contadores no Nordeste cresceu 11,7% em relação a 2025, ritmo superior ao observado no país. Os recortes atualizados dos profissionais contábeis podem ser consultados no [Painel do Mercado de Trabalho](https://gecomt.github.io/dashboard/) do GECOMT, atualizado automaticamente toda semana.
 
 ## Considerações
 

@@ -98,7 +98,7 @@ saldo_mensal
     1       202608    2294563        2128736  165827
     2       202609    2214437        2093132  121305
 
-Os valores coincidem com o saldo divulgado mensalmente pelo Ministério do Trabalho e Emprego (MTE) e com os [indicadores do emprego formal](../../../producao-tecnica/index.llms.md#indicadores) publicados neste site.
+Os valores coincidem com o saldo divulgado mensalmente pelo Ministério do Trabalho e Emprego (MTE) e com os números do [Painel do Mercado de Trabalho](../../../producao-tecnica/index.llms.md#painel-gecomt) do GECOMT.
 
 A consulta seguinte calcula o salário de admissão de contadores (código 252210 da Classificação Brasileira de Ocupações, CBO) por sexo, considerando apenas vínculos não intermitentes com salário entre R\$ 500 e R\$ 60.000, critério que reduz a influência de valores registrados com erro. No Novo CAGED, a variável `sexo` assume o valor 1 para homens e 3 para mulheres.
 
