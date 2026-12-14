@@ -35,13 +35,20 @@ pak::pak("gecomt/datarais")
 
 [ Repositório](https://github.com/gecomt/datarais)
 
-INPIBR512024004498-1registro23/09/2024
+INPIBR512024004498-1GitHubv1.0.0funções50+licençaMIT
 
 Software/AplicativoRegistro no INPI
 
 ### cntdd
 
-Programa de computador com registro concedido pelo Instituto Nacional da Propriedade Industrial (INPI).
+Pacote R do projeto contabiliDados (UFERSA), em coautoria com Kléber Formiga Miranda e Yuri Gomes Paiva Azevedo, com mais de 50 funções para pesquisa e ensino em contabilidade e finanças: (i) indicadores econômico-financeiros, com análise Dupont, modelo Fleuriet e efeito tesoura; (ii) testes estatísticos; (iii) utilitários para CNPJ, deflação de contas e séries do Banco Central; e (iv) bases de referência, como o cadastro CVM/B3 e o ISE B3. Registro concedido pelo INPI, com titularidade da UFERSA.
+
+``` r
+# install.packages("remotes")
+remotes::install_github("contabilidados/cntdd")
+```
+
+[ Repositório](https://github.com/contabilidados/cntdd) [ Documentação](https://contabilidados.com.br/cntdd/)
 
 [![Tela inicial do Painel do Mercado de Trabalho do GECOMT, com taxa de desocupação, pessoas ocupadas e saldo de empregos formais](../images/painel-gecomt.webp)](https://gecomt.github.io/dashboard/)
 
