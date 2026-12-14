@@ -2263,3 +2263,22 @@ main.content h2,
   .navbar-brand .navbar-logo { max-height: 24px; margin-right: 0.15rem; }
   .navbar .navbar-title { font-size: 0.98rem; }
 }
+
+// Nome marcante: Sora 800, sobrenome em azul-claro (barra e rodapé)
+.navbar-brand .navbar-title,
+.nav-footer .marca-rodape {
+  font-family: "Sora", "Space Grotesk", "Inter", sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.navbar-brand .navbar-title { font-size: 1.12rem; }
+.navbar .nome-destaque,
+.nav-footer .nome-destaque { color: #5ec4dc; }
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-brand .navbar-title { font-size: 1.02rem; }
+}
+@media (max-width: 575px) {
+  .navbar-brand .navbar-title { font-size: 1rem; }
+}

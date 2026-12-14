@@ -1430,7 +1430,7 @@ Disponível em: &lt;<a href="https://alexsandroprado.site/blog/posts/mercado-con
 <p>Conforme a Figura&nbsp;1, a participação do Novo Mercado no total de companhias com segmento informado passou de 33,4% em 2010 para 49,4% em 2025, e a dos segmentos diferenciados em conjunto, de 49,3% para 64,8%. Nota-se que o avanço ocorreu sobretudo entre 2019 e 2021, quando o número de companhias no Novo Mercado passou de 149 para 201, período que coincide com a concentração de ofertas públicas iniciais na bolsa brasileira.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div id="fig-participacao" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de áreas empilhadas de 2010 a 2025: o Novo Mercado cresce de cerca de um terço para metade das companhias, o segmento Básico encolhe de cerca de metade para pouco mais de um terço, e Nível 1, Nível 2 e Bovespa Mais ocupam faixas estreitas.">
+<div id="fig-participacao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de áreas empilhadas de 2010 a 2025: o Novo Mercado cresce de cerca de um terço para metade das companhias, o segmento Básico encolhe de cerca de metade para pouco mais de um terço, e Nível 1, Nível 2 e Bovespa Mais ocupam faixas estreitas." loading="lazy">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-participacao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/segmentos-b3/index_files/figure-html/fig-participacao-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de áreas empilhadas de 2010 a 2025: o Novo Mercado cresce de cerca de um terço para metade das companhias, o segmento Básico encolhe de cerca de metade para pouco mais de um terço, e Nível 1, Nível 2 e Bovespa Mais ocupam faixas estreitas." width="672">
 </div>
@@ -1895,7 +1895,7 @@ font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">)</span></span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-historico" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de linhas da receita e do lucro líquido de 2010 a 2023: a receita cresce de 500 para 1.600 mil, e o lucro líquido acompanha em nível bem mais baixo." loading="lazy">
+<div id="fig-historico" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de linhas da receita e do lucro líquido de 2010 a 2023: a receita cresce de 500 para 1.600 mil, e o lucro líquido acompanha em nível bem mais baixo.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-historico-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/preditiva/index_files/figure-html/fig-historico-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de linhas da receita e do lucro líquido de 2010 a 2023: a receita cresce de 500 para 1.600 mil, e o lucro líquido acompanha em nível bem mais baixo." width="672">
 </div>
@@ -2017,7 +2017,7 @@ font-style: inherit;">"Receita (em milhares)"</span><span class="op" style="colo
 background-color: null;
 font-style: inherit;">)</span></span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-previsao" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Previsão ARIMA da receita para 2024 a 2028: a série histórica sobe de forma contínua e a projeção mantém o crescimento, com intervalos de confiança de 80% e 95% que se alargam com o tempo." loading="lazy">
+<div id="fig-previsao" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Previsão ARIMA da receita para 2024 a 2028: a série histórica sobe de forma contínua e a projeção mantém o crescimento, com intervalos de confiança de 80% e 95% que se alargam com o tempo.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-previsao-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/preditiva/index_files/figure-html/fig-previsao-1.png" class="img-fluid figure-img" loading="lazy" alt="Previsão ARIMA da receita para 2024 a 2028: a série histórica sobe de forma contínua e a projeção mantém o crescimento, com intervalos de confiança de 80% e 95% que se alargam com o tempo." width="672">
 </div>
@@ -2362,7 +2362,7 @@ font-style: inherit;">model</span>, vcov <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/sandwich/man/vcovHC.html">vcovHC</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;"><a href="https://sandwich.R-Forge.R-project.org/reference/vcovHC.html">vcovHC</a></span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">(</span><span class="va" style="color: #111111;
 background-color: null;
@@ -3706,7 +3706,7 @@ font-style: inherit;">model_pca</span>, vcov <span class="op" style="color: #5E5
 background-color: null;
 font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;"><a href="https://rdrr.io/pkg/sandwich/man/vcovHC.html">vcovHC</a></span><span class="op" style="color: #5E5E5E;
+font-style: inherit;"><a href="https://sandwich.R-Forge.R-project.org/reference/vcovHC.html">vcovHC</a></span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">(</span><span class="va" style="color: #111111;
 background-color: null;

@@ -1,6 +1,19 @@
 // Destaca o menu pai (Pesquisa, Ensino) da página atual,
 // inclusive em subpáginas como os posts do blog e as notas de Novidades
 document.addEventListener("DOMContentLoaded", function () {
+  // Sobrenome em destaque no nome da barra
+  document.querySelectorAll(".navbar-brand .navbar-title").forEach(function (t) {
+    if (t.querySelector(".nome-destaque")) return;
+    var m = t.textContent.trim().match(/^(.*\s)(Prado)$/);
+    if (m) {
+      t.textContent = m[1];
+      var s = document.createElement("span");
+      s.className = "nome-destaque";
+      s.textContent = m[2];
+      t.appendChild(s);
+    }
+  });
+
   var atual = window.location.pathname.replace(/index\.html$/, "");
   document.querySelectorAll(".navbar .dropdown-menu a.dropdown-item").forEach(function (a) {
     var alvo = new URL(a.href, window.location.href).pathname.replace(/index\.html$/, "");
