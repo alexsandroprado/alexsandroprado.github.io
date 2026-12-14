@@ -31,7 +31,7 @@ $ap-soft:    #f8fafc;
 $ap-grid:    #cbd5e1;
 $ap-navy:    #0f172a;
 
-$body-bg:          #eef2f6;
+$body-bg:          #ffffff;
 $body-color:       #1e293b;
 $headings-color:   $ap-ink;
 $primary:          $ap-accent;
@@ -65,6 +65,7 @@ $code-block-bg: #ffffff;
   --ap-banner: #{$ap-navy};
   --ap-banner-dots: rgba(148, 163, 184, 0.22);
   --ap-mono:   #{$font-family-monospace};
+  --ap-band:   #f7f9fb;
 }
 
 // Rótulo monoespaçado reutilizável
@@ -2128,4 +2129,137 @@ main.content > #title-block-header {
   color: var(--ap-muted);
   text-decoration: none;
   &:hover { color: var(--ap-accent); }
+}
+
+// ============================================================
+//  Refinamento visual (dez/2026): mais leve, plano e discreto,
+//  com a mesma paleta (ardósia, azul-marinho e azul-petróleo)
+// ============================================================
+
+// Página plana: sem "folha" branca sobre fundo cinza
+main.content,
+#quarto-document-content {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.25rem 0 1.5rem;
+}
+
+@media (max-width: 767px) {
+  main.content,
+  #quarto-document-content { padding: 0.25rem 0 1.25rem; }
+}
+
+.quarto-about-trestles .about-entity {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.5rem 0 1rem;
+}
+
+// Faixa de título clara, com fio fino em vez do bloco escuro pontilhado
+.quarto-title-banner {
+  background-color: var(--ap-band) !important;
+  background-image: none;
+  color: inherit;
+  border-bottom: 1px solid var(--ap-border);
+  padding-top: 2.75rem;
+  padding-bottom: 2rem;
+  margin-bottom: 1.6rem;
+
+  .title,
+  h1 {
+    color: var(--ap-ink) !important;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .description,
+  p.subtitle {
+    color: var(--ap-muted) !important;
+    max-width: 46rem;
+  }
+
+  .quarto-categories .quarto-category {
+    color: var(--ap-accent) !important;
+    background: var(--ap-accent-soft) !important;
+    border: 1px solid color-mix(in srgb, var(--ap-accent) 28%, transparent) !important;
+    border-radius: 999px !important;
+    opacity: 1 !important;
+    text-transform: lowercase !important;
+    font-family: var(--ap-mono);
+    letter-spacing: 0.02em !important;
+    &:hover { background: color-mix(in srgb, var(--ap-accent) 14%, transparent); }
+  }
+}
+
+// Rótulo da seção acima do título (inserido por menu-ativo.js)
+.titulo-secao {
+  display: block;
+  font-family: var(--ap-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ap-accent);
+  margin-bottom: 0.55rem;
+}
+
+// Barra de navegação e rodapé sem as faixas ciano grossas
+.navbar {
+  border-top: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.nav-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+// Títulos de seção sem o quadrado e sem sublinhado
+h2 {
+  font-size: 1.38rem;
+  font-weight: 650;
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 0;
+  padding-bottom: 0;
+
+  &::before { display: none; }
+}
+
+main.content h2,
+#quarto-document-content h2 { border-bottom: 0; }
+
+// Destaques mais finos
+.downloads-cran { border-left-width: 2px; }
+.cta-faixa { border-left-width: 2px; }
+
+.blog-card .blog-selo {
+  color: var(--ap-accent);
+  background: var(--ap-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ap-accent) 30%, transparent);
+}
+
+// Cartões: bordas suaves e sombra só ao passar o mouse
+.blog-card,
+.pt-card,
+.kh-item,
+.pub-painel,
+.post-autor,
+.pr-card {
+  box-shadow: none;
+}
+
+// Marca na barra de navegação
+.navbar-brand .navbar-logo {
+  max-height: 30px;
+  width: auto;
+  margin-right: 0.35rem;
+}
+
+@media (max-width: 575px) {
+  .navbar-brand .navbar-logo { max-height: 24px; margin-right: 0.15rem; }
+  .navbar .navbar-title { font-size: 0.98rem; }
 }

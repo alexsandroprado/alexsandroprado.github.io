@@ -12,6 +12,8 @@ project:
     - "assets/js/**"
     - "images/og/*.png"
     - "images/avatar.webp"
+    - "images/favicon.svg"
+    - "images/marca-clara-fundo.svg"
     - "images/pwa/*.png"
     - "manifest.webmanifest"
     - "sw.js"
@@ -50,8 +52,8 @@ website:
     location: navbar
     type: overlay
   navbar:
-    logo: images/logo-ap-icone.svg
-    logo-alt: "Logo AP"
+    logo: images/marca.svg
+    logo-alt: "Marca de Alexsandro Prado: conta T com barras crescentes"
     left:
       - href: blog/index.qmd
         text: Blog

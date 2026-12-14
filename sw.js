@@ -1,6 +1,6 @@
 // Service worker do site: rede primeiro, com cópia das páginas visitadas
 // para leitura sem conexão. Não armazena dados pessoais.
-const VERSAO = "ap-v1";
+const VERSAO = "ap-v2";
 const OFFLINE = "/offline.html";
 
 self.addEventListener("install", (ev) => {

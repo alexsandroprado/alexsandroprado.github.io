@@ -50,6 +50,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
+  // Rótulo discreto da seção acima do título da página
+  var ativo = document.querySelector(".navbar .navbar-nav > .nav-item > .nav-link.active");
+  var titulo = document.querySelector(".quarto-title-banner h1.title, .quarto-title-banner .title");
+  if (ativo && titulo && !document.querySelector(".titulo-secao")) {
+    var nome = (ativo.querySelector(".menu-text") || ativo).textContent.trim();
+    if (nome && nome.toLowerCase() !== titulo.textContent.trim().toLowerCase()) {
+      var rot = document.createElement("span");
+      rot.className = "titulo-secao";
+      rot.textContent = nome;
+      titulo.parentNode.insertBefore(rot, titulo);
+    }
+  }
+
   // Barra mais compacta e translúcida ao rolar a página
   var cab = document.getElementById("quarto-header");
   if (cab) {
