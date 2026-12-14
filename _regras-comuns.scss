@@ -1189,7 +1189,7 @@ main.content > #title-block-header {
     display: block;
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    background: #0f172a;
+    background: var(--ap-band);
 
     img {
       width: 100%;
@@ -1308,7 +1308,17 @@ main.content > #title-block-header {
       display: flex;
       align-items: center;
 
-      img { height: auto; aspect-ratio: 16 / 9; }
+      // Preenche as sobras com a própria capa desfocada, sem faixas de outra cor
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -90px;
+        background: var(--capa) center / cover no-repeat;
+        filter: blur(28px) saturate(1.1);
+        opacity: 0.9;
+      }
+
+      img { position: relative; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
     }
 
     .blog-card-corpo { padding: 1.6rem 1.8rem 1.3rem; justify-content: center; }

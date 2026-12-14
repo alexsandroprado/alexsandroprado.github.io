@@ -19,7 +19,7 @@
 <div class="list blog-grade">
 <% items.forEach((item, i) => { %>
 <article class="blog-card <%= i === 0 ? 'blog-card-destaque' : '' %>" <%= metadataAttrs(item) %>>
-  <a class="blog-card-img" href="<%- item.path %>" tabindex="-1" aria-hidden="true">
+  <a class="blog-card-img" href="<%- item.path %>" tabindex="-1" aria-hidden="true"<% if (item.image) { %> style="--capa: url('<%- item.image %>')"<% } %>>
     <% if (item.image) { %>
     <img src="<%- item.image %>" alt="" loading="<%= i < 3 ? 'eager' : 'lazy' %>">
     <% } %>
