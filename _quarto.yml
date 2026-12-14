@@ -124,8 +124,6 @@ format:
     theme:
       light: [cosmo, styles.scss]
       dark: [darkly, styles-dark.scss]
-    # Segue a preferência de cor do sistema (claro ou escuro) na primeira visita
-    respect-user-color-scheme: true
     toc: true
     toc-depth: 3
     toc-title: "Nesta página"
