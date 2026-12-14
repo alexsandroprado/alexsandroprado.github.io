@@ -57,6 +57,14 @@ website:
     left:
       - href: blog/index.qmd
         text: Blog
+      - text: Ensino
+        menu:
+          - href: ensino/index.qmd
+            text: Disciplinas e materiais
+            icon: easel
+          - href: ensino/index.qmd#orientacao
+            text: Orientação
+            icon: people
       - text: Pesquisa
         menu:
           - href: pesquisa/index.qmd
@@ -68,19 +76,10 @@ website:
           - href: https://gecomt.github.io/dashboard/
             text: Painel do Mercado de Trabalho
             icon: bar-chart-line
+      - href: extensao/index.qmd
+        text: Extensão
       - href: producao-tecnica/index.qmd
         text: Produção técnica
-      - text: Ensino
-        menu:
-          - href: ensino/index.qmd
-            text: Disciplinas e materiais
-            icon: easel
-          - href: ensino/index.qmd#orientacao
-            text: Orientação
-            icon: people
-          - href: extensao/index.qmd
-            text: Extensão
-            icon: globe2
     right:
       - href: parcerias/index.qmd
         text: Parcerias

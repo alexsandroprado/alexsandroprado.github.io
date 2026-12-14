@@ -2303,3 +2303,11 @@ main.content h2,
   .navbar .navbar-nav .nav-link.nav-destaque { padding-top: 0.28rem !important; padding-bottom: 0.28rem !important; }
   #quarto-header.cab-rolado .navbar { padding-top: 0.2rem !important; padding-bottom: 0.2rem !important; }
 }
+
+// Telas médias: os ícones sociais saem da barra (seguem no rodapé) para o nome caber inteiro
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar .navbar-nav.ms-auto .nav-link:has(.bi-rss),
+  .navbar .navbar-nav.ms-auto .nav-link:has(.bi-linkedin),
+  .navbar .navbar-nav.ms-auto .nav-link:has(.bi-youtube),
+  .navbar .navbar-nav.ms-auto .nav-link:has(.bi-github) { display: none; }
+}
