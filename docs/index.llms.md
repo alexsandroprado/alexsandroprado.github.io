@@ -50,7 +50,7 @@ R tidyverse DuckDB SQL Python Stata Quarto Git
 
 RPythonMercado de trabalho
 
-### [R e Python no mesmo notebook: o caged.duckdb do datacaged](blog/posts/datacaged-python/index.llms.md)
+### [datacaged: exportando os microdados do CAGED do R para o Python](blog/posts/datacaged-python/index.llms.md)
 
 16 nov 2026 9 min [Ler ](blog/posts/datacaged-python/index.llms.md)
 

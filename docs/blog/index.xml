@@ -17,7 +17,7 @@
 <generator>quarto-1.9.37</generator>
 <lastBuildDate>Mon, 16 Nov 2026 03:00:00 GMT</lastBuildDate>
 <item>
-  <title>R e Python no mesmo notebook: o caged.duckdb do datacaged</title>
+  <title>datacaged: exportando os microdados do CAGED do R para o Python</title>
   <dc:creator>Alexsandro Prado</dc:creator>
   <link>https://alexsandroprado.site/blog/posts/datacaged-python/</link>
   <description><![CDATA[ <p>O pacote <a href="../../../producao-tecnica/index.html#datacaged">datacaged</a>, escrito em R, grava os microdados do Cadastro Geral de Empregados e Desempregados (CAGED) em um arquivo DuckDB, por padrão chamado <code>caged.duckdb</code>. No entanto, esse arquivo não pertence ao R: o DuckDB é um banco analítico embutido, com bibliotecas para diversas linguagens, de modo que a mesma base pode ser lida em Python sem qualquer conversão. Além disso, um notebook Quarto (arquivo <code>.qmd</code>) admite blocos de código das duas linguagens no mesmo documento, e o pacote <code>reticulate</code> permite que os objetos criados em uma delas sejam utilizados na outra.</p>
@@ -574,7 +574,7 @@ font-style: inherit;">"Saldo (admissões menos desligamentos)"</span>)</span>
 <span id="cb14-8">plt.tight_layout()</span>
 <span id="cb14-9">plt.show()</span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-regioes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil." loading="lazy">
+<div id="fig-regioes" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-regioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/datacaged-python/index_files/figure-html/fig-regioes-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil." width="672">
 </div>
@@ -924,7 +924,7 @@ font-style: inherit;">"top"</span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">)</span></span></code></pre></div></div>
 <div class="cell-output-display">
-<div id="fig-contadores" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais." loading="lazy">
+<div id="fig-contadores" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais.">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-contadores-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="https://alexsandroprado.site/blog/posts/datacaged-python/index_files/figure-html/fig-contadores-3.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de barras agrupadas: os homens têm salário de admissão mediano de 4.680 reais e médio de 6.100 reais; as mulheres, mediano de 4.500 reais e médio de 5.269 reais." width="672">
 </div>
@@ -973,9 +973,9 @@ font-style: inherit;">"""</span>)</span></code></pre></div></div>
 
 
 </section><a onclick="window.scrollTo(0, 0); return false;" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citação</h2><div><div class="quarto-appendix-secondary-label">Por favor, cite este trabalho como:</div><div id="ref-prado2026" class="csl-entry quarto-appendix-citeas">
-PRADO, Alexsandro. <strong>R e Python no mesmo notebook: o caged.duckdb
-do datacaged</strong>. <strong>Blog de Alexsandro Prado</strong>, 16
-nov. 2026. Disponível em: &lt;<a href="https://alexsandroprado.site/blog/posts/datacaged-python/">https://alexsandroprado.site/blog/posts/datacaged-python/</a>&gt;
+PRADO, Alexsandro. <strong>datacaged: exportando os microdados do CAGED
+do R para o Python</strong>. <strong>Blog de Alexsandro Prado</strong>,
+16 nov. 2026. Disponível em: &lt;<a href="https://alexsandroprado.site/blog/posts/datacaged-python/">https://alexsandroprado.site/blog/posts/datacaged-python/</a>&gt;
 </div></div></section></div> ]]></description>
   <category>R</category>
   <category>Python</category>

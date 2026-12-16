@@ -1,5 +1,5 @@
 ---
-title: "R e Python no mesmo notebook: o caged.duckdb do datacaged"
+title: "datacaged: exportando os microdados do CAGED do R para o Python"
 date: "2026-11-16"
 categories:
   - R

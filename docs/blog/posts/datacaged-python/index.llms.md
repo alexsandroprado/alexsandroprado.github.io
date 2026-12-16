@@ -242,4 +242,4 @@ De volta ao topo
 
 Por favor, cite este trabalho como:
 
-PRADO, Alexsandro. **R e Python no mesmo notebook: o caged.duckdb do datacaged**. **Blog de Alexsandro Prado**, 16 nov. 2026. Disponível em: \<<https://alexsandroprado.site/blog/posts/datacaged-python/>\>
+PRADO, Alexsandro. **datacaged: exportando os microdados do CAGED do R para o Python**. **Blog de Alexsandro Prado**, 16 nov. 2026. Disponível em: \<<https://alexsandroprado.site/blog/posts/datacaged-python/>\>
