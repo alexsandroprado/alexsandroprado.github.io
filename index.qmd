@@ -48,6 +48,9 @@ about:
     - icon: ai-researchgate
       text: ResearchGate
       href: https://www.researchgate.net/profile/Alexsandro-Prado
+    - icon: ai-academia
+      text: Academia.edu
+      href: https://independent.academia.edu/alexsandroprado
     - icon: bank
       text: SIGAA/UFERSA
       href: https://sigaa.ufersa.edu.br/sigaa/public/docente/portal.jsf?siape=1987186

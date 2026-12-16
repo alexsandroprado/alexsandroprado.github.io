@@ -30,7 +30,7 @@
 
 // ── Ícones Academicons (fonte hospedada no próprio site) ─────
 // Nos links da página inicial use: icon: ai-lattes | ai-orcid |
-// ai-scholar | ai-wos | ai-researchgate
+// ai-scholar | ai-wos | ai-researchgate | ai-academia
 @font-face {
   font-family: "Academicons";
   src: url("assets/fonts/academicons.woff") format("woff"),
@@ -44,7 +44,8 @@
 .bi.bi-ai-orcid::before,
 .bi.bi-ai-scholar::before,
 .bi.bi-ai-wos::before,
-.bi.bi-ai-researchgate::before {
+.bi.bi-ai-researchgate::before,
+.bi.bi-ai-academia::before {
   font-family: "Academicons" !important;
   font-style: normal;
   font-weight: normal !important;
@@ -55,6 +56,7 @@
 .bi.bi-ai-scholar::before      { content: "\e9d4"; }
 .bi.bi-ai-wos::before          { content: "\e924"; }
 .bi.bi-ai-researchgate::before { content: "\e95e"; }
+.bi.bi-ai-academia::before     { content: "\e9af"; }
 
 // ── Ícone do Hugging Face (Simple Icons, CC0) ────────────────
 // Use: icon: hf. O SVG serve de máscara, pintada na cor do texto
