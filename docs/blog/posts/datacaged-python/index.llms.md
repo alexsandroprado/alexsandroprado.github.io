@@ -4,23 +4,29 @@ Dessa forma, este texto é ele próprio um notebook: os blocos marcados com `{r}
 
 Notebook para download
 
-**caged-r-python.ipynb**: este roteiro em formato Jupyter, já executado e com os resultados, para abrir no Jupyter, no VS Code ou no Google Colab. O *kernel* é o Python, e as células em R são executadas pelo comando mágico `%%R` do pacote `rpy2`, que também faz a troca de tabelas entre as linguagens (`-i` e `-o`), no lugar do `reticulate`.
+**caged-r-python.ipynb**: este roteiro em formato Jupyter, já executado e com os resultados, para abrir no Jupyter, no VS Code ou no Google Colab. O *kernel* é o Python, e as células em R são executadas pelo comando mágico `%%R` do pacote `rpy2`, que também faz a troca de tabelas entre as linguagens (`-i` e `-o`), no lugar do `reticulate`. No Colab, as duas primeiras células preparam o ambiente sozinhas: os pacotes do R são instalados já compilados (cerca de 1 minuto), e o carregamento dos três meses de dados leva cerca de 3 minutos.
 
 [ Baixar o notebook (.ipynb)](caged-r-python.ipynb) [ Abrir no Google Colab](https://colab.research.google.com/github/alexsandroprado/alexsandroprado.github.io/blob/master/blog/posts/datacaged-python/caged-r-python.ipynb)
 
 ## Requisitos
 
-Em R, são necessários o `datacaged`, o `duckdb`, o `dplyr`, o `tidyr`, o `ggplot2` e o `reticulate`; em Python, o `duckdb`, o `pandas`, o `polars` e o `matplotlib`:
+Em R, são necessários o `datacaged`, o `duckdb`, o `dplyr`, o `dbplyr`, o `tidyr`, o `ggplot2` e o `reticulate`; em Python, o `duckdb`, o `pandas`, o `polars` e o `matplotlib`:
 
 ``` bash
 # R
-Rscript -e 'install.packages(c("datacaged", "duckdb", "dplyr", "tidyr", "ggplot2", "reticulate"))'
+Rscript -e 'install.packages(c("datacaged", "duckdb", "dplyr", "dbplyr", "tidyr", "ggplot2", "reticulate"))'
 
 # Python
 pip install duckdb pandas polars matplotlib
 ```
 
-Ressalta-se que, a partir da versão 0.10, as versões mais novas do DuckDB leem arquivos criados por versões anteriores, mas o contrário nem sempre ocorre. Assim, recomenda-se que a versão do `duckdb` em Python seja igual ou superior à do pacote `duckdb` do R que criou o banco (neste notebook, ambas são a 2.0.0).
+No Linux, incluindo o Google Colab, recomenda-se instalar os pacotes do R como binários já compilados do Posit Package Manager, tendo em vista que a compilação do `duckdb` a partir do código-fonte leva de 20 a 30 minutos, ao passo que a instalação dos binários leva cerca de 1 minuto. Para isso, basta indicar o repositório correspondente à versão do sistema antes do [`install.packages()`](https://rdrr.io/r/utils/install.packages.html) (no Ubuntu 22.04, `jammy`; no 24.04, `noble`):
+
+``` downlit
+options(repos = c(CRAN = "https://p3m.dev/cran/__linux__/jammy/latest"))
+```
+
+Ressalta-se, ainda, que as versões mais novas do DuckDB leem arquivos criados por versões anteriores, mas o contrário nem sempre ocorre: um `duckdb` 1.x em Python, por exemplo, não abre um banco gravado pelo `duckdb` 2.0 do R. Assim, a versão do `duckdb` em Python deve ser igual ou superior à do pacote `duckdb` do R que criou o banco (neste notebook, ambas são a 2.0).
 
 ## Passo 1 (R): carregar os microdados
 
@@ -32,7 +38,7 @@ library(datacaged)
 caged_load(years = 2026, months = 7:9, db_path = "caged.duckdb")
 ```
 
-Com o banco criado, a conexão em R é feita por `caged_connect()`. O argumento `read_only = TRUE` é recomendável, tendo em vista que o DuckDB admite apenas um processo com permissão de escrita por vez:
+Com o banco criado, a conexão em R é feita por [`caged_connect()`](https://rdrr.io/pkg/datacaged/man/caged_connect.html). O argumento `read_only = TRUE` é recomendável, tendo em vista que o DuckDB admite apenas um processo com permissão de escrita por vez:
 
 ``` downlit
 library(datacaged)

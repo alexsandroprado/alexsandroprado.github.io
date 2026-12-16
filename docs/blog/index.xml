@@ -24,11 +24,11 @@
 <p>Dessa forma, este texto é ele próprio um notebook: os blocos marcados com <code>{r}</code> são executados em R, os marcados com <code>{python}</code>, em Python, e ambos consultam o mesmo <code>caged.duckdb</code>, com as competências de julho a setembro de 2026 do Novo CAGED.</p>
 <div class="download-notebook">
 <p><span class="dn-cabecalho"><span class="dn-rotulo">Notebook para download</span></span></p>
-<p><strong>caged-r-python.ipynb</strong>: este roteiro em formato Jupyter, já executado e com os resultados, para abrir no Jupyter, no VS Code ou no Google Colab. O <em>kernel</em> é o Python, e as células em R são executadas pelo comando mágico <code>%%R</code> do pacote <code>rpy2</code>, que também faz a troca de tabelas entre as linguagens (<code>-i</code> e <code>-o</code>), no lugar do <code>reticulate</code>.</p>
+<p><strong>caged-r-python.ipynb</strong>: este roteiro em formato Jupyter, já executado e com os resultados, para abrir no Jupyter, no VS Code ou no Google Colab. O <em>kernel</em> é o Python, e as células em R são executadas pelo comando mágico <code>%%R</code> do pacote <code>rpy2</code>, que também faz a troca de tabelas entre as linguagens (<code>-i</code> e <code>-o</code>), no lugar do <code>reticulate</code>. No Colab, as duas primeiras células preparam o ambiente sozinhas: os pacotes do R são instalados já compilados (cerca de 1 minuto), e o carregamento dos três meses de dados leva cerca de 3 minutos.</p>
 <p><a href="caged-r-python.ipynb" class="btn btn-primary dn-botao" download="caged-r-python.ipynb"> Baixar o notebook (.ipynb)</a> <a href="https://colab.research.google.com/github/alexsandroprado/alexsandroprado.github.io/blob/master/blog/posts/datacaged-python/caged-r-python.ipynb" class="btn btn-outline-primary dn-botao"> Abrir no Google Colab</a></p>
 </div>
 <section id="requisitos" class="level2"><h2 class="anchored" data-anchor-id="requisitos">Requisitos</h2>
-<p>Em R, são necessários o <code>datacaged</code>, o <code>duckdb</code>, o <code>dplyr</code>, o <code>tidyr</code>, o <code>ggplot2</code> e o <code>reticulate</code>; em Python, o <code>duckdb</code>, o <code>pandas</code>, o <code>polars</code> e o <code>matplotlib</code>:</p>
+<p>Em R, são necessários o <code>datacaged</code>, o <code>duckdb</code>, o <code>dplyr</code>, o <code>dbplyr</code>, o <code>tidyr</code>, o <code>ggplot2</code> e o <code>reticulate</code>; em Python, o <code>duckdb</code>, o <code>pandas</code>, o <code>polars</code> e o <code>matplotlib</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># R</span></span>
@@ -38,7 +38,7 @@ font-style: inherit;">Rscript</span> <span class="at" style="color: #657422;
 background-color: null;
 font-style: inherit;">-e</span> <span class="st" style="color: #20794D;
 background-color: null;
-font-style: inherit;">'install.packages(c("datacaged", "duckdb", "dplyr", "tidyr", "ggplot2", "reticulate"))'</span></span>
+font-style: inherit;">'install.packages(c("datacaged", "duckdb", "dplyr", "dbplyr", "tidyr", "ggplot2", "reticulate"))'</span></span>
 <span id="cb1-3"></span>
 <span id="cb1-4"><span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -46,11 +46,31 @@ font-style: inherit;"># Python</span></span>
 <span id="cb1-5"><span class="ex" style="color: null;
 background-color: null;
 font-style: inherit;">pip</span> install duckdb pandas polars matplotlib</span></code></pre></div></div>
-<p>Ressalta-se que, a partir da versão 0.10, as versões mais novas do DuckDB leem arquivos criados por versões anteriores, mas o contrário nem sempre ocorre. Assim, recomenda-se que a versão do <code>duckdb</code> em Python seja igual ou superior à do pacote <code>duckdb</code> do R que criou o banco (neste notebook, ambas são a 2.0.0).</p>
+<p>No Linux, incluindo o Google Colab, recomenda-se instalar os pacotes do R como binários já compilados do Posit Package Manager, tendo em vista que a compilação do <code>duckdb</code> a partir do código-fonte leva de 20 a 30 minutos, ao passo que a instalação dos binários leva cerca de 1 minuto. Para isso, basta indicar o repositório correspondente à versão do sistema antes do <code><a href="https://rdrr.io/r/utils/install.packages.html">install.packages()</a></code> (no Ubuntu 22.04, <code>jammy</code>; no 24.04, <code>noble</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;"><a href="https://rdrr.io/r/base/options.html">options</a></span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>repos <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">(</span>CRAN <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"https://p3m.dev/cran/__linux__/jammy/latest"</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">)</span></span></code></pre></div></div>
+<p>Ressalta-se, ainda, que as versões mais novas do DuckDB leem arquivos criados por versões anteriores, mas o contrário nem sempre ocorre: um <code>duckdb</code> 1.x em Python, por exemplo, não abre um banco gravado pelo <code>duckdb</code> 2.0 do R. Assim, a versão do <code>duckdb</code> em Python deve ser igual ou superior à do pacote <code>duckdb</code> do R que criou o banco (neste notebook, ambas são a 2.0).</p>
 </section><section id="passo-1-r-carregar-os-microdados" class="level2"><h2 class="anchored" data-anchor-id="passo-1-r-carregar-os-microdados">Passo 1 (R): carregar os microdados</h2>
 <p>O <code>datacaged</code> baixa, padroniza e grava os dados em um único comando. Por levar alguns minutos, o bloco a seguir não é reexecutado na renderização deste texto:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
@@ -63,7 +83,7 @@ font-style: inherit;">)</span></span>
 <span></span>
 <span><span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">caged_load</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;"><a href="https://rdrr.io/pkg/datacaged/man/caged_load.html">caged_load</a></span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">(</span>years <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -85,9 +105,9 @@ font-style: inherit;">"caged.duckdb"</span><span class="op" style="color: #5E5E5
 background-color: null;
 font-style: inherit;">)</span></span></code></pre></div></div>
 </div>
-<p>Com o banco criado, a conexão em R é feita por <code>caged_connect()</code>. O argumento <code>read_only = TRUE</code> é recomendável, tendo em vista que o DuckDB admite apenas um processo com permissão de escrita por vez:</p>
+<p>Com o banco criado, a conexão em R é feita por <code><a href="https://rdrr.io/pkg/datacaged/man/caged_connect.html">caged_connect()</a></code>. O argumento <code>read_only = TRUE</code> é recomendável, tendo em vista que o DuckDB admite apenas um processo com permissão de escrita por vez:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
@@ -114,7 +134,7 @@ font-style: inherit;">con_r</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
 background-color: null;
-font-style: inherit;">caged_connect</span><span class="op" style="color: #5E5E5E;
+font-style: inherit;"><a href="https://rdrr.io/pkg/datacaged/man/caged_connect.html">caged_connect</a></span><span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">(</span><span class="st" style="color: #20794D;
 background-color: null;
@@ -148,7 +168,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 </div>
 <p>As movimentações declaradas no prazo ficam em <code>caged_mov</code>, as declaradas fora do prazo, em <code>caged_for</code>, e as exclusões, em <code>caged_exc</code>. Nesta etapa, o R calcula o saldo de empregos formais por unidade da federação, com <code>dplyr</code>; a consulta é executada pelo DuckDB, e apenas o resultado é trazido para a memória por <code><a href="https://dplyr.tidyverse.org/reference/compute.html">collect()</a></code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">saldo_uf</span> <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -261,7 +281,7 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu" style="color: #4758AB;
 background-color: null;
 font-style: inherit;">DBI</span><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -282,11 +302,11 @@ font-style: inherit;">)</span></span></code></pre></div></div>
 </section><section id="passo-2-python-consultar-o-mesmo-banco" class="level2"><h2 class="anchored" data-anchor-id="passo-2-python-consultar-o-mesmo-banco">Passo 2 (Python): consultar o mesmo banco</h2>
 <p>Em Python, a conexão é aberta com <code>duckdb.connect()</code>, também em modo de leitura, e as consultas podem ser escritas diretamente em SQL. A variável <code>saldomovimentacao</code> assume o valor 1 para admissões e -1 para desligamentos:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><span class="im" style="color: #00769E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">import</span> duckdb</span>
-<span id="cb8-2"></span>
-<span id="cb8-3">con <span class="op" style="color: #5E5E5E;
+<span id="cb9-2"></span>
+<span id="cb9-3">con <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> duckdb.<span class="ex" style="color: null;
 background-color: null;
@@ -297,40 +317,40 @@ background-color: null;
 font-style: inherit;">=</span><span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">True</span>)</span>
-<span id="cb8-4"></span>
-<span id="cb8-5">saldo_mensal <span class="op" style="color: #5E5E5E;
+<span id="cb9-4"></span>
+<span id="cb9-5">saldo_mensal <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> con.sql(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span></span>
-<span id="cb8-6"><span class="st" style="color: #20794D;
+<span id="cb9-6"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    SELECT</span></span>
-<span id="cb8-7"><span class="st" style="color: #20794D;
+<span id="cb9-7"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        competenciamov::INT                                          AS competencia,</span></span>
-<span id="cb8-8"><span class="st" style="color: #20794D;
+<span id="cb9-8"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        SUM(CASE WHEN saldomovimentacao =  1 THEN 1 ELSE 0 END)::INT AS admissoes,</span></span>
-<span id="cb8-9"><span class="st" style="color: #20794D;
+<span id="cb9-9"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        SUM(CASE WHEN saldomovimentacao = -1 THEN 1 ELSE 0 END)::INT AS desligamentos,</span></span>
-<span id="cb8-10"><span class="st" style="color: #20794D;
+<span id="cb9-10"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        SUM(saldomovimentacao)::INT                                  AS saldo</span></span>
-<span id="cb8-11"><span class="st" style="color: #20794D;
+<span id="cb9-11"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    FROM caged_mov</span></span>
-<span id="cb8-12"><span class="st" style="color: #20794D;
+<span id="cb9-12"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    GROUP BY 1</span></span>
-<span id="cb8-13"><span class="st" style="color: #20794D;
+<span id="cb9-13"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    ORDER BY 1</span></span>
-<span id="cb8-14"><span class="st" style="color: #20794D;
+<span id="cb9-14"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span>).df()</span>
-<span id="cb8-15">saldo_mensal</span></code></pre></div></div>
+<span id="cb9-15">saldo_mensal</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>   competencia  admissoes  desligamentos   saldo
 0       202607    2262888        2204320   58568
@@ -341,51 +361,51 @@ font-style: inherit;">"""</span>).df()</span>
 <p>Os valores coincidem com o saldo divulgado mensalmente pelo Ministério do Trabalho e Emprego (MTE) e com os números do <a href="../../../producao-tecnica/index.html#painel-gecomt">Painel do Mercado de Trabalho</a> do GECOMT.</p>
 <p>A consulta seguinte calcula o salário de admissão de contadores (código 252210 da Classificação Brasileira de Ocupações, CBO) por sexo, considerando apenas vínculos não intermitentes com salário entre R$ 500 e R$ 60.000, critério que reduz a influência de valores registrados com erro. No Novo CAGED, a variável <code>sexo</code> assume o valor 1 para homens e 3 para mulheres.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1">contadores <span class="op" style="color: #5E5E5E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1">contadores <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> con.sql(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span></span>
-<span id="cb10-2"><span class="st" style="color: #20794D;
+<span id="cb11-2"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    SELECT</span></span>
-<span id="cb10-3"><span class="st" style="color: #20794D;
+<span id="cb11-3"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        CASE sexo WHEN 1 THEN 'Homens' WHEN 3 THEN 'Mulheres' END AS sexo,</span></span>
-<span id="cb10-4"><span class="st" style="color: #20794D;
+<span id="cb11-4"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        COUNT(*)                     AS admissoes,</span></span>
-<span id="cb10-5"><span class="st" style="color: #20794D;
+<span id="cb11-5"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        ROUND(MEDIAN(salario))       AS salario_mediano,</span></span>
-<span id="cb10-6"><span class="st" style="color: #20794D;
+<span id="cb11-6"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">        ROUND(AVG(salario))          AS salario_medio</span></span>
-<span id="cb10-7"><span class="st" style="color: #20794D;
+<span id="cb11-7"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    FROM caged_mov</span></span>
-<span id="cb10-8"><span class="st" style="color: #20794D;
+<span id="cb11-8"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    WHERE cbo2002ocupacao = 252210</span></span>
-<span id="cb10-9"><span class="st" style="color: #20794D;
+<span id="cb11-9"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      AND saldomovimentacao = 1</span></span>
-<span id="cb10-10"><span class="st" style="color: #20794D;
+<span id="cb11-10"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      AND indtrabintermitente = 0</span></span>
-<span id="cb10-11"><span class="st" style="color: #20794D;
+<span id="cb11-11"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">      AND salario BETWEEN 500 AND 60000</span></span>
-<span id="cb10-12"><span class="st" style="color: #20794D;
+<span id="cb11-12"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    GROUP BY 1</span></span>
-<span id="cb10-13"><span class="st" style="color: #20794D;
+<span id="cb11-13"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    ORDER BY 1</span></span>
-<span id="cb10-14"><span class="st" style="color: #20794D;
+<span id="cb11-14"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span>).df()</span>
-<span id="cb10-15">contadores</span></code></pre></div></div>
+<span id="cb11-15">contadores</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       sexo  admissoes  salario_mediano  salario_medio
 0    Homens       4173           4680.0         6100.0
@@ -396,13 +416,13 @@ font-style: inherit;">"""</span>).df()</span>
 </section><section id="passo-3-trocar-resultados-entre-as-linguagens" class="level2"><h2 class="anchored" data-anchor-id="passo-3-trocar-resultados-entre-as-linguagens">Passo 3: trocar resultados entre as linguagens</h2>
 <p>O <code>reticulate</code> torna os objetos de uma linguagem visíveis na outra: em Python, os objetos do R ficam em <code>r</code>, e, em R, os objetos do Python ficam em <code>py</code>. Assim, o Python pode receber o saldo por unidade da federação calculado em R no Passo 1 e acrescentar as regiões com <code>Polars</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><span class="im" style="color: #00769E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">import</span> polars <span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">as</span> pl</span>
-<span id="cb12-2"></span>
-<span id="cb12-3">regioes <span class="op" style="color: #5E5E5E;
+<span id="cb13-2"></span>
+<span id="cb13-3">regioes <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> {<span class="dv" style="color: #AD0000;
 background-color: null;
@@ -425,12 +445,12 @@ background-color: null;
 font-style: inherit;">5</span>: <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Centro-Oeste"</span>}</span>
-<span id="cb12-4"></span>
-<span id="cb12-5">saldo_regiao <span class="op" style="color: #5E5E5E;
+<span id="cb13-4"></span>
+<span id="cb13-5">saldo_regiao <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> (</span>
-<span id="cb12-6">    pl.from_pandas(r.saldo_uf)</span>
-<span id="cb12-7">    .with_columns((pl.col(<span class="st" style="color: #20794D;
+<span id="cb13-6">    pl.from_pandas(r.saldo_uf)</span>
+<span id="cb13-7">    .with_columns((pl.col(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"uf"</span>) <span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -439,19 +459,19 @@ background-color: null;
 font-style: inherit;">10</span>).cast(pl.Int64).replace_strict(regioes).alias(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"regiao"</span>))</span>
-<span id="cb12-8">    .group_by(<span class="st" style="color: #20794D;
+<span id="cb13-8">    .group_by(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"regiao"</span>)</span>
-<span id="cb12-9">    .agg(pl.col(<span class="st" style="color: #20794D;
+<span id="cb13-9">    .agg(pl.col(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"saldo"</span>).<span class="bu" style="color: null;
 background-color: null;
 font-style: inherit;">sum</span>().cast(pl.Int64))</span>
-<span id="cb12-10">    .sort(<span class="st" style="color: #20794D;
+<span id="cb13-10">    .sort(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"saldo"</span>)</span>
-<span id="cb12-11">)</span>
-<span id="cb12-12">saldo_regiao</span></code></pre></div></div>
+<span id="cb13-11">)</span>
+<span id="cb13-12">saldo_regiao</span></code></pre></div></div>
 <div class="cell-output-display">
 <div>
 <style>
@@ -501,13 +521,13 @@ font-style: inherit;">"saldo"</span>)</span>
 </div>
 <p>Ressalta-se que o primeiro dígito do código de unidade da federação do Instituto Brasileiro de Geografia e Estatística (IBGE) identifica a região, o que dispensa uma tabela auxiliar. O gráfico, por sua vez, pode ser feito em Python, com <code>matplotlib</code> (Figura&nbsp;1):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><span class="im" style="color: #00769E;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">as</span> plt</span>
-<span id="cb13-2"></span>
-<span id="cb13-3">fig, ax <span class="op" style="color: #5E5E5E;
+<span id="cb14-2"></span>
+<span id="cb14-3">fig, ax <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> plt.subplots(figsize<span class="op" style="color: #5E5E5E;
 background-color: null;
@@ -516,7 +536,7 @@ background-color: null;
 font-style: inherit;">7</span>, <span class="fl" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3.2</span>))</span>
-<span id="cb13-4">ax.barh(saldo_regiao[<span class="st" style="color: #20794D;
+<span id="cb14-4">ax.barh(saldo_regiao[<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"regiao"</span>], saldo_regiao[<span class="st" style="color: #20794D;
 background-color: null;
@@ -525,7 +545,7 @@ background-color: null;
 font-style: inherit;">=</span><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"#0e7490"</span>)</span>
-<span id="cb13-5">ax.xaxis.set_major_formatter(<span class="kw" style="color: #003B4F;
+<span id="cb14-5">ax.xaxis.set_major_formatter(<span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;">lambda</span> x, p: <span class="ss" style="color: #20794D;
@@ -541,18 +561,18 @@ background-color: null;
 font-style: inherit;">:.0f}</span><span class="ss" style="color: #20794D;
 background-color: null;
 font-style: inherit;"> mil"</span>)</span>
-<span id="cb13-6">ax.spines[[<span class="st" style="color: #20794D;
+<span id="cb14-6">ax.spines[[<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"top"</span>, <span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"right"</span>]].set_visible(<span class="va" style="color: #111111;
 background-color: null;
 font-style: inherit;">False</span>)</span>
-<span id="cb13-7">ax.set_xlabel(<span class="st" style="color: #20794D;
+<span id="cb14-7">ax.set_xlabel(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"Saldo (admissões menos desligamentos)"</span>)</span>
-<span id="cb13-8">plt.tight_layout()</span>
-<span id="cb13-9">plt.show()</span></code></pre></div></div>
+<span id="cb14-8">plt.tight_layout()</span>
+<span id="cb14-9">plt.show()</span></code></pre></div></div>
 <div class="cell-output-display">
 <div id="fig-regioes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Gráfico de barras horizontais do saldo de empregos formais de julho a setembro de 2026: Sudeste e Nordeste com os maiores saldos, cerca de 134 mil e 127 mil vínculos, seguidos de Norte, Centro-Oeste e Sul, entre 20 mil e 37 mil." loading="lazy">
 <figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-regioes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -567,7 +587,7 @@ Figura&nbsp;1&nbsp;- Saldo de empregos formais por região, julho a setembro de 
 <p>Fonte: elaborado pelo autor com dados do Novo CAGED/MTE (2026).</p>
 <p>No sentido inverso, o R recebe a tabela de contadores calculada em Python no Passo 2 e produz o gráfico com <code>ggplot2</code> (Figura&nbsp;2):</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" style="background: #f1f3f5;"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
 font-style: inherit;"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op" style="color: #5E5E5E;
@@ -918,21 +938,21 @@ Figura&nbsp;2&nbsp;- Salário mediano e médio de admissão de contadores por se
 </section><section id="passo-4-python-exportar-um-recorte" class="level2"><h2 class="anchored" data-anchor-id="passo-4-python-exportar-um-recorte">Passo 4 (Python): exportar um recorte</h2>
 <p>Por fim, o DuckDB permite exportar qualquer consulta para Parquet ou CSV, o que facilita o compartilhamento de recortes com quem não utiliza o banco:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1">con.sql(<span class="st" style="color: #20794D;
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1">con.sql(<span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span></span>
-<span id="cb15-2"><span class="st" style="color: #20794D;
+<span id="cb16-2"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    COPY (SELECT * FROM caged_mov WHERE uf = 24)</span></span>
-<span id="cb15-3"><span class="st" style="color: #20794D;
+<span id="cb16-3"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">    TO 'caged_rn_2026t3.parquet' (FORMAT parquet)</span></span>
-<span id="cb15-4"><span class="st" style="color: #20794D;
+<span id="cb16-4"><span class="st" style="color: #20794D;
 background-color: null;
 font-style: inherit;">"""</span>)</span></code></pre></div></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1">con.close()</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1">con.close()</span></code></pre></div></div>
 </div>
 </section><section id="considerações" class="level2"><h2 class="anchored" data-anchor-id="considerações">Considerações</h2>
 <p>Em suma, o <code>caged.duckdb</code> funciona como um ponto de encontro entre linguagens: o <code>datacaged</code> cuida do download, da padronização e da atualização dos microdados, e R e Python realizam a análise sobre o mesmo arquivo, sem duplicação de dados. Em um único notebook, cada etapa pode ser escrita na linguagem mais conveniente, seja o <code>dplyr</code> e o <code>ggplot2</code> no R, seja o <code>pandas</code>, o <code>Polars</code> e o <code>matplotlib</code> no Python, com os resultados circulando entre elas por meio do <code>reticulate</code>.</p>

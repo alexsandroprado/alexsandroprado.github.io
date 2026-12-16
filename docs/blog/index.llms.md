@@ -28,7 +28,7 @@ RPythonMercado de trabalho
 
 Um notebook Quarto (.qmd) que combina R e Python sobre o mesmo banco caged.duckdb: o datacaged carrega os microdados do Novo CAGED, e as duas linguagens consultam, trocam resultados e produzem gráficos.
 
-16 nov 2026 8 min [Ler ](../blog/posts/datacaged-python/index.llms.md)
+16 nov 2026 9 min [Ler ](../blog/posts/datacaged-python/index.llms.md)
 
 [![](../blog/posts/datacaged-tutorial/capa.webp)](../blog/posts/datacaged-tutorial/index.llms.md)
 
