@@ -229,4 +229,4 @@ Em suma, o `caged.duckdb` funciona como um ponto de encontro entre linguagens: o
 
 [<i class="bi bi-download" aria-hidden="true"></i> Baixar o notebook completo (caged-r-python.ipynb)](caged-r-python.ipynb){.btn .btn-outline-primary .dn-botao download="caged-r-python.ipynb"}
 
-{{< include ../_chamada.qmd >}}
+{{< include ../_chamada-datacaged.qmd >}}

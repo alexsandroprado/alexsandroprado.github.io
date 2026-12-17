@@ -1,0 +1,5 @@
+::: {.callout-note appearance="simple" icon="false" .chamada-blog}
+## Dados e análises sob demanda
+
+Os dados deste post foram obtidos com o pacote [datacaged](/producao-tecnica/index.qmd#datacaged), ferramenta aberta desenvolvida no grupo GECOMT que dá acesso aos microdados do emprego formal. Para análises aplicadas à realidade de uma organização, como diagnósticos do mercado de trabalho, referências salariais ou previsões, veja a página de [Consultoria e parcerias](/parcerias/index.qmd).
+:::

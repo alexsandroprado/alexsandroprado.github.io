@@ -104,4 +104,4 @@ Fonte: elaborado pelo autor com dados do Novo CAGED/MTE (2026).
 
 Em linhas gerais, o `datacaged` desloca o esforço da preparação dos dados para a análise propriamente dita, além de favorecer a reprodutibilidade, uma vez que todo o caminho, do arquivo oficial à tabela final, fica registrado em código. A documentação completa, com casos de uso adicionais, encontra-se no [repositório do pacote no GitHub](https://github.com/gecomt/datacaged). Para citar o pacote em trabalhos acadêmicos, utiliza-se o DOI [10.32614/CRAN.package.datacaged](https://doi.org/10.32614/CRAN.package.datacaged).
 
-{{< include ../_chamada.qmd >}}
+{{< include ../_chamada-datacaged.qmd >}}

@@ -114,4 +114,4 @@ No Nordeste, o salário médio de admissão dos contadores foi de R$ 3.896 em 20
 
 Em suma, os dados de 2026 indicam um mercado contábil com contratações em alta e salários de admissão em crescimento nominal, mas com saldo negativo persistente entre os contadores com carteira assinada. Isto posto, estudos que combinem o CAGED com a Relação Anual de Informações Sociais (RAIS) e com dados de sócios de empresas podem esclarecer em que medida esse saldo reflete a saída da profissão ou apenas a mudança na forma de inserção no mercado de trabalho.
 
-{{< include ../_chamada.qmd >}}
+{{< include ../_chamada-datacaged.qmd >}}
