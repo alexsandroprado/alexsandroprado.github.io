@@ -1,12 +1,12 @@
-Todos 7
+Todos 8
+
+Econometria 3
 
 Mercado de trabalho 3
 
 R 3
 
 Contabilidade 2
-
-Econometria 2
 
 Ciência de dados 1
 
@@ -18,9 +18,19 @@ Python 1
 
 [ Assinar](index.xml "Assinar o blog por RSS")
 
-[![](../blog/posts/datacaged-python/capa.webp)](../blog/posts/datacaged-python/index.llms.md)
+[![](../blog/posts/origem-regressao-linear/capa.webp)](../blog/posts/origem-regressao-linear/index.llms.md)
 
 Mais recente
+
+Econometria
+
+### [Dos astros às ervilhas: como nasceu a regressão linear](../blog/posts/origem-regressao-linear/index.llms.md)
+
+Um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias: a história da regressão linear em linguagem simples, com um exemplo prático.
+
+17 dez 2026 11 min [Ler ](../blog/posts/origem-regressao-linear/index.llms.md)
+
+[![](../blog/posts/datacaged-python/capa.webp)](../blog/posts/datacaged-python/index.llms.md)
 
 RPythonMercado de trabalho
 

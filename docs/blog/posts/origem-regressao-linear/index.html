@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Alexsandro Prado">
+<meta name="description" content="Um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias: a história da regressão linear em linguagem simples, com um exemplo prático.">
+<title>Dos astros às ervilhas: como nasceu a regressão linear – Alexsandro Prado</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../images/favicon.ico" rel="icon">
+<script src="../../../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../../../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3e64db84d37dea41f36a9f8c79e61bb0.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-83d3bb3b42d8ab66882b7ec26868c250.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-3e64db84d37dea41f36a9f8c79e61bb0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-cde7cd6d30b905aa6baf4a53f5678dbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-0c11e1a0faaca700038af0ab86f08757.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-cde7cd6d30b905aa6baf4a53f5678dbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script><script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"express",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":"",
+"website_privacy_policy_url":"/privacidade.html"
+  ,
+"language":"pt"
+  });
+});
+</script><style>html{ scroll-behavior: smooth; }</style>
+<link rel="manifest" href="../../../manifest.webmanifest">
+<meta name="theme-color" content="#0f172a">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/svg+xml" href="../../../images/favicon.svg">
+<link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+<!-- Fontes hospedadas no próprio site: Inter (texto), Space Grotesk (menu e títulos),
+     IBM Plex Mono (rótulos, datas e código). Nenhuma requisição a serviços externos. --><link rel="preload" href="../../../assets/fonts/web/inter-latin-567244.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../../assets/fonts/web/space-grotesk-latin-ecea81.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../../assets/fonts/web/ubuntu-300-latin-a4381c.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../../assets/fonts/web/ubuntu-700-latin-941888.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../../../assets/fonts/web/ubuntu-500-latin-c6bd3f.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="stylesheet" href="../../../assets/fonts/web/fonts.css">
+<!-- Google Tag Manager (carregado apenas após o consentimento de cookies) --><script type="text/plain" cookie-consent="tracking">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9KC9QL7');</script><!-- End Google Tag Manager --><script src="../../../assets/js/menu-ativo.js" defer=""></script><script src="../../../assets/js/post-extras.js" defer=""></script><script src="../../../assets/js/pwa.js" defer=""></script>
+<meta property="og:title" content="Dos astros às ervilhas: como nasceu a regressão linear – Alexsandro Prado">
+<meta property="og:description" content="Um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias: a história da regressão linear em linguagem simples, com um exemplo prático.">
+<meta property="og:image" content="https://alexsandroprado.site/blog/posts/origem-regressao-linear/capa-og.jpg">
+<meta property="og:site_name" content="Alexsandro Prado">
+<meta property="og:image:alt" content="Reta de regressão entre cinco pontos, com os erros em linhas tracejadas">
+<meta name="twitter:title" content="Dos astros às ervilhas: como nasceu a regressão linear – Alexsandro Prado">
+<meta name="twitter:description" content="Um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias: a história da regressão linear em linguagem simples, com um exemplo prático.">
+<meta name="twitter:image" content="https://alexsandroprado.site/blog/posts/origem-regressao-linear/capa-og.jpg">
+<meta name="twitter:image:alt" content="Reta de regressão entre cinco pontos, com os erros em linhas tracejadas">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="nav-fixed post quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../images/marca.svg" alt="Marca de Alexsandro Prado: letra A formada por uma curva normal" class="navbar-logo light-content"><img src="../../../images/marca.svg" alt="Marca de Alexsandro Prado: letra A formada por uma curva normal" class="navbar-logo dark-content"></a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Alexsandro Prado</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ensino" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ensino</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ensino">
+<li>
+    <a class="dropdown-item" href="../../../ensino/index.html"><i class="bi bi-easel" role="img">
+</i> 
+ <span class="dropdown-text">Disciplinas e materiais</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../ensino/index.html#orientacao"><i class="bi bi-people" role="img">
+</i> 
+ <span class="dropdown-text">Orientação</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-pesquisa" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Pesquisa</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-pesquisa">
+<li>
+    <a class="dropdown-item" href="../../../pesquisa/index.html"><i class="bi bi-lightbulb" role="img">
+</i> 
+ <span class="dropdown-text">Linhas e projetos</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../publicacoes/index.html"><i class="bi bi-journal-text" role="img">
+</i> 
+ <span class="dropdown-text">Publicações</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="https://gecomt.github.io/dashboard/"><i class="bi bi-bar-chart-line" role="img">
+</i> 
+ <span class="dropdown-text">Painel do Mercado de Trabalho</span></a>
+  </li>  
+    </ul>
+</li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../../extensao/index.html"> 
+<span class="menu-text">Extensão</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../producao-tecnica/index.html"> 
+<span class="menu-text">Produção técnica</span></a>
+  </li>  
+</ul>
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../../../parcerias/index.html"> 
+<span class="menu-text">Parcerias</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../../blog/index.xml"> <i class="bi bi-rss" role="img" aria-label="RSS do blog">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/alexsandroprado/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@profalexsandroprado"> <i class="bi bi-youtube" role="img" aria-label="YouTube">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/alexsandroprado"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default page-columns page-full"><div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Dos astros às ervilhas: como nasceu a regressão linear</h1>
+                  <div>
+        <div class="description">
+          Um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias: a história da regressão linear em linguagem simples, com um exemplo prático.
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Econometria</div>
+              </div>
+                  </div>
+  </div>
+    
+  <div class="quarto-title-meta-author">
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-heading">Afiliação</div>
+    
+      <div class="quarto-title-meta-contents">
+      <p class="author">Alexsandro Prado <a href="https://orcid.org/0000-0002-7072-3621" class="quarto-title-author-orcid"> <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg=="></a></p>
+    </div>
+    <div class="quarto-title-meta-contents">
+          <p class="affiliation">
+              Universidade Federal Rural do Semi-Árido (UFERSA)
+            </p>
+        </div>
+    </div>
+
+  <div class="quarto-title-meta">
+
+        
+      <div>
+      <div class="quarto-title-meta-heading">Data de Publicação</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">17/12/2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Nesta página</h2>
+   
+  <ul>
+<li><a href="#voc%C3%AA-j%C3%A1-convive-com-a-regress%C3%A3o" id="toc-você-já-convive-com-a-regressão" class="nav-link active" data-scroll-target="#voc%C3%AA-j%C3%A1-convive-com-a-regress%C3%A3o">Você já convive com a regressão</a></li>
+  <li><a href="#um-astro-perdido-no-c%C3%A9u" id="toc-um-astro-perdido-no-céu" class="nav-link" data-scroll-target="#um-astro-perdido-no-c%C3%A9u">Um astro perdido no céu</a></li>
+  <li><a href="#das-ervilhas-%C3%A0s-fam%C3%ADlias-de-onde-vem-o-nome" id="toc-das-ervilhas-às-famílias-de-onde-vem-o-nome" class="nav-link" data-scroll-target="#das-ervilhas-%C3%A0s-fam%C3%ADlias-de-onde-vem-o-nome">Das ervilhas às famílias: de onde vem o nome</a></li>
+  <li><a href="#quando-as-duas-hist%C3%B3rias-se-encontram" id="toc-quando-as-duas-histórias-se-encontram" class="nav-link" data-scroll-target="#quando-as-duas-hist%C3%B3rias-se-encontram">Quando as duas histórias se encontram</a></li>
+  <li><a href="#na-pr%C3%A1tica-horas-de-estudo-e-nota" id="toc-na-prática-horas-de-estudo-e-nota" class="nav-link" data-scroll-target="#na-pr%C3%A1tica-horas-de-estudo-e-nota">Na prática: horas de estudo e nota</a></li>
+  <li><a href="#dois-cuidados-antes-de-sair-usando" id="toc-dois-cuidados-antes-de-sair-usando" class="nav-link" data-scroll-target="#dois-cuidados-antes-de-sair-usando">Dois cuidados antes de sair usando</a></li>
+  <li><a href="#para-fechar" id="toc-para-fechar" class="nav-link" data-scroll-target="#para-fechar">Para fechar</a></li>
+  <li><a href="#refer%C3%AAncias" id="toc-referências" class="nav-link" data-scroll-target="#refer%C3%AAncias">Referências</a></li>
+  </ul></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content"><p>Quanto a sua nota sobe a cada hora a mais de estudo? Quanto vale uma casa com um quarto extra? Por trás de perguntas assim costuma estar uma velha conhecida da estatística: a regressão linear.</p>
+<p>Hoje, qualquer programa calcula uma regressão em segundos. Mas a técnica levou mais de um século para ficar pronta, e sua história passa por um astro perdido no céu, sementes de ervilha e a altura de mais de 200 famílias.</p>
+<section id="você-já-convive-com-a-regressão" class="level2"><h2 class="anchored" data-anchor-id="você-já-convive-com-a-regressão">Você já convive com a regressão</h2>
+<p>A ideia é simples: usar o que já foi observado para medir uma relação ou estimar um valor ainda desconhecido. Quando há apenas duas variáveis, essa relação vira uma reta. Ela aparece em situações bem comuns:</p>
+<ul>
+<li>
+<strong>Moradia:</strong> quanto vale uma casa, considerando a área, os quartos e a localização;</li>
+<li>
+<strong>Conta de luz:</strong> quanto ela deve subir nos meses mais quentes, com o ar-condicionado ligado;</li>
+<li>
+<strong>Transporte:</strong> quanto tempo leva uma entrega, de acordo com a distância e o trânsito;</li>
+<li>
+<strong>Comércio:</strong> quanto a loja deve vender no mês, com base no preço, nas promoções e na época do ano;</li>
+<li>
+<strong>Empresas:</strong> quanto de um custo é fixo e quanto varia com a produção;</li>
+<li>
+<strong>Trabalho:</strong> quanto o salário aumenta, em média, a cada ano adicional de estudo.</li>
+</ul>
+<p>Na prática, alguns desses exemplos usam modelos mais sofisticados. Ainda assim, a regressão linear costuma ser o ponto de partida para entendê-los.</p>
+</section><section id="um-astro-perdido-no-céu" class="level2"><h2 class="anchored" data-anchor-id="um-astro-perdido-no-céu">Um astro perdido no céu</h2>
+<p>Em 1º de janeiro de 1801, o italiano Giuseppe Piazzi descobriu Ceres. Poucas semanas depois, o astro sumiu no brilho do Sol. Onde procurá-lo quando voltasse a ficar visível?</p>
+<p>Com as poucas observações disponíveis, um jovem matemático chamado Carl Friedrich Gauss calculou a posição, e Ceres foi reencontrado em dezembro do mesmo ano (Teets; Whitehead, 1999). Não há certeza de que ele tenha usado os mínimos quadrados nessa conta, mas o episódio mostra bem o desafio da época: tirar boas conclusões de medições imperfeitas.</p>
+<p>Como todo instrumento tinha algum erro, os pontos observados nunca caíam certinhos sobre uma única curva. Então, qual linha escolher?</p>
+<p>A resposta foi o <strong>método dos mínimos quadrados</strong>, que funciona assim:</p>
+<ol type="1">
+<li>mede-se a distância vertical entre cada ponto e a linha (o erro);</li>
+<li>eleva-se cada erro ao quadrado;</li>
+<li>somam-se todos eles;</li>
+<li>escolhe-se a linha que der a menor soma.</li>
+</ol>
+<p>Por que elevar ao quadrado? Porque, assim, os erros positivos e negativos não se anulam, e os erros grandes pesam mais.</p>
+<p>Quem publicou primeiro foi o francês Adrien-Marie Legendre, no apêndice de um livro sobre a órbita dos cometas (Legendre, 1805). Quatro anos depois, Gauss (1809) apresentou o mesmo método e afirmou que já o usava desde 1795. Legendre não gostou, e a briga pela autoria ficou famosa. Para Stigler (1981), é provável que Gauss conhecesse mesmo a técnica antes, embora isso não esteja comprovado.</p>
+</section><section id="das-ervilhas-às-famílias-de-onde-vem-o-nome" class="level2"><h2 class="anchored" data-anchor-id="das-ervilhas-às-famílias-de-onde-vem-o-nome">Das ervilhas às famílias: de onde vem o nome</h2>
+<p>O método já existia, mas ainda não se chamava regressão. O nome veio décadas depois, com o inglês Francis Galton, que estudava a hereditariedade.</p>
+<p>Em 1875, Galton distribuiu sementes de ervilha-de-cheiro a sete amigos, que as plantaram e devolveram as sementes da geração seguinte (Stanton, 2001). O resultado chamou a atenção: sementes grandes geravam sementes grandes, mas, em média, um pouco menores do que as de origem. Com as pequenas, acontecia o contrário. Galton chamou isso primeiro de “reversão” e, mais tarde, de “regressão” (O’Connor; Robertson, 2003).</p>
+<p>E com pessoas, aconteceria o mesmo? Para descobrir, ele comparou a altura de 928 filhos adultos com a de seus pais, em um total de 205 casais (Galton, 1886). O padrão se repetiu: os filhos ficavam mais perto da média do que os pais, com cerca de dois terços do desvio deles. Ou seja, se os pais estivessem 9 cm acima da média, os filhos ficariam, em média, 6 cm acima.</p>
+<p>Você provavelmente já viu algo parecido. Quem tira uma nota excepcional em uma prova costuma ir bem na seguinte, só que um pouco mais perto da sua média. Parte do primeiro resultado provavelmente foi sorte.</p>
+<blockquote class="blockquote">
+<p>Vale um parêntese: Galton também é apontado como fundador da eugenia (O’Connor; Robertson, 2003), ideia hoje rejeitada pela ciência. A técnica ficou, mas o contexto em que ela nasceu merece um olhar crítico.</p>
+</blockquote>
+</section><section id="quando-as-duas-histórias-se-encontram" class="level2"><h2 class="anchored" data-anchor-id="quando-as-duas-histórias-se-encontram">Quando as duas histórias se encontram</h2>
+<p>Até aqui, havia um método (os mínimos quadrados) e um nome (regressão), mas nada ligava um ao outro. Três estatísticos mudaram isso:</p>
+<ul>
+<li>
+<strong>Karl Pearson</strong> deu base matemática rigorosa às ideias de Galton (Pearson, 1896; Stanton, 2001).</li>
+<li>
+<strong>George Udny Yule</strong> aproximou a regressão dos mínimos quadrados (Yule, 1897) e, dois anos depois, levou a técnica para as questões sociais. Ele investigou por que variava a parcela da população inglesa que dependia da assistência aos pobres (Yule, 1899), em um estudo hoje considerado um marco da estatística social (Plewis, 2018).</li>
+<li>
+<strong>Ronald Fisher</strong> uniu as duas tradições em 1922 e deu origem ao modelo moderno (Aldrich, 2005). Também estudou como os resultados variam de uma amostra para outra (Fisher, 1922), base dos testes de significância, tema que retomou em seu livro para pesquisadores (Fisher, 1925).</li>
+</ul>
+<p>A linha do tempo resume o caminho:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 20%">
+<col style="width: 68%">
+</colgroup>
+<thead><tr class="header">
+<th>Ano</th>
+<th>Autor</th>
+<th>Contribuição</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1805</td>
+<td>Legendre</td>
+<td>Publica o método dos mínimos quadrados</td>
+</tr>
+<tr class="even">
+<td>1809</td>
+<td>Gauss</td>
+<td>Publica o método e afirma utilizá-lo desde 1795</td>
+</tr>
+<tr class="odd">
+<td>1875</td>
+<td>Galton</td>
+<td>Realiza o experimento com ervilhas-de-cheiro</td>
+</tr>
+<tr class="even">
+<td>1886</td>
+<td>Galton</td>
+<td>Mede a “regressão” na altura de pais e filhos</td>
+</tr>
+<tr class="odd">
+<td>1896</td>
+<td>Pearson</td>
+<td>Formaliza a correlação e a regressão</td>
+</tr>
+<tr class="even">
+<td>1897</td>
+<td>Yule</td>
+<td>Aproxima a regressão dos mínimos quadrados</td>
+</tr>
+<tr class="odd">
+<td>1899</td>
+<td>Yule</td>
+<td>Aplica a regressão múltipla a uma questão social</td>
+</tr>
+<tr class="even">
+<td>1922</td>
+<td>Fisher</td>
+<td>Consolida o modelo moderno de regressão</td>
+</tr>
+</tbody>
+</table></section><section id="na-prática-horas-de-estudo-e-nota" class="level2"><h2 class="anchored" data-anchor-id="na-prática-horas-de-estudo-e-nota">Na prática: horas de estudo e nota</h2>
+<p>Imagine cinco alunos que estudaram de 1 a 5 horas para uma prova. No gráfico, cada ponto é um aluno, e a linha azul é a reta de regressão (os dados são fictícios):</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-reta" class="quarto-float quarto-figure quarto-figure-center anchored" loading="lazy" alt="Gráfico de dispersão com cinco alunos que estudaram de 1 a 5 horas e tiraram notas 4, 5, 5, 7 e 9. A reta de regressão parte de 2,4 e sobe 1,2 ponto a cada hora, e linhas tracejadas verticais mostram os erros: +0,4, +0,2, -1,0, -0,2 e +0,6.">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-reta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="index_files/figure-html/fig-reta-1.png" class="img-fluid figure-img" loading="lazy" alt="Gráfico de dispersão com cinco alunos que estudaram de 1 a 5 horas e tiraram notas 4, 5, 5, 7 e 9. A reta de regressão parte de 2,4 e sobe 1,2 ponto a cada hora, e linhas tracejadas verticais mostram os erros: +0,4, +0,2, -1,0, -0,2 e +0,6." width="652">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1&nbsp;- Horas de estudo, nota e reta de regressão (dados fictícios)
+</figcaption></figure>
+</div>
+</div>
+</div>
+<p>Fonte: elaborado pelo autor (2026).</p>
+<p>A reta encontrada foi <strong>Nota = 2,4 + 1,2 × horas</strong>. Traduzindo:</p>
+<ul>
+<li>
+<strong>2,4</strong> é o ponto de partida, ou seja, a nota prevista para quem não estudou nada. Leia com cautela, pois ninguém no exemplo deixou de estudar;</li>
+<li>
+<strong>1,2</strong> é a inclinação: cada hora a mais de estudo está associada, em média, a 1,2 ponto a mais na nota;</li>
+<li>os <strong>traços verticais</strong> são os erros, isto é, tudo o que a reta não explica.</li>
+</ul>
+<p>Em qualquer regressão com duas variáveis, a lógica é a mesma: Y = a + bX + erro.</p>
+<p>E se alguém traçasse a reta “no olho”? Nota = 3 + 1 × horas, por exemplo, passa exatamente por três dos cinco pontos e parece ótima. Só que a soma dos seus erros ao quadrado é 2,00, contra 1,60 da reta de regressão. Nenhuma outra reta consegue um valor menor.</p>
+</section><section id="dois-cuidados-antes-de-sair-usando" class="level2"><h2 class="anchored" data-anchor-id="dois-cuidados-antes-de-sair-usando">Dois cuidados antes de sair usando</h2>
+<ol type="1">
+<li>
+<strong>Associação não é causa.</strong> A regressão mostra que duas coisas variam juntas, mas não prova, sozinha, que uma provoca a outra.</li>
+<li>
+<strong>A reta não vale para tudo.</strong> Com 10 horas de estudo, ela preveria nota 14,4 em uma prova que vale 10. Fora da faixa de dados observada, a previsão pode perder o sentido.</li>
+</ol></section><section id="para-fechar" class="level2"><h2 class="anchored" data-anchor-id="para-fechar">Para fechar</h2>
+<p>A regressão linear não nasceu pronta nem teve um único inventor. O método veio dos astrônomos, o nome veio de Galton, e a versão atual passou pelas mãos de Pearson, Yule e Fisher.</p>
+<p>Até a palavra mudou de sentido. Para Galton, “regressão” era a volta em direção à média. Hoje, é a forma de estimar como uma variável se relaciona com outra.</p>
+<p>Da próxima vez que um programa entregar uma regressão em segundos, vale lembrar o que ele está fazendo: entre todas as retas possíveis, escolhe a que erra menos, no sentido dos quadrados dos erros.</p>
+<div class="chamada-blog callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Dados e análises sob demanda
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Os exemplos deste blog utilizam ferramentas abertas desenvolvidas no grupo GECOMT, como o pacote <a href="../../../producao-tecnica/index.html#datacaged">datacaged</a>, que dá acesso aos microdados do emprego formal. Para análises aplicadas à realidade de uma organização, como diagnósticos do mercado de trabalho, referências salariais ou previsões, veja a página de <a href="../../../parcerias/index.html">Consultoria e parcerias</a>.</p>
+</div>
+</div>
+</section><section id="referências" class="level2"><h2 class="anchored" data-anchor-id="referências">Referências</h2>
+<p>ALDRICH, J. Fisher and regression. <strong>Statistical Science</strong>, v. 20, n.&nbsp;4, p.&nbsp;401-417, 2005. DOI: <a href="https://doi.org/10.1214/088342305000000331">10.1214/088342305000000331</a>.</p>
+<p>FISHER, R. A. The goodness of fit of regression formulae, and the distribution of regression coefficients. <strong>Journal of the Royal Statistical Society</strong>, v. 85, n.&nbsp;4, p.&nbsp;597-612, 1922. DOI: <a href="https://doi.org/10.2307/2341124">10.2307/2341124</a>.</p>
+<p>FISHER, R. A. <strong>Statistical methods for research workers</strong>. Edinburgh: Oliver &amp; Boyd, 1925.</p>
+<p>GALTON, F. Regression towards mediocrity in hereditary stature. <strong>The Journal of the Anthropological Institute of Great Britain and Ireland</strong>, v. 15, p.&nbsp;246-263, 1886. Disponível em: <a href="http://www.jstor.org/stable/2841583" class="uri">http://www.jstor.org/stable/2841583</a>. Acesso em: 17 dez. 2026.</p>
+<p>GAUSS, C. F. <strong>Theoria motus corporum coelestium in sectionibus conicis solem ambientium</strong>. Hamburgi: Perthes et Besser, 1809.</p>
+<p>LEGENDRE, A. M. <strong>Nouvelles méthodes pour la détermination des orbites des comètes</strong>. Paris: Firmin Didot, 1805.</p>
+<p>O’CONNOR, J. J.; ROBERTSON, E. F. Francis Galton. <em>In</em>: UNIVERSITY OF ST ANDREWS. <strong>MacTutor History of Mathematics Archive</strong>. St Andrews, 2003. Disponível em: <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Galton/" class="uri">https://mathshistory.st-andrews.ac.uk/Biographies/Galton/</a>. Acesso em: 17 dez. 2026.</p>
+<p>PEARSON, K. Mathematical contributions to the theory of evolution. III. Regression, heredity, and panmixia. <strong>Philosophical Transactions of the Royal Society of London. Series A</strong>, v. 187, p.&nbsp;253-318, 1896. DOI: <a href="https://doi.org/10.1098/rsta.1896.0007">10.1098/rsta.1896.0007</a>.</p>
+<p>PLEWIS, I. Multiple regression, longitudinal data and welfare in the 19th century: reflections on Yule (1899). <strong>Journal of the Royal Statistical Society. Series A</strong>, v. 181, n.&nbsp;2, p.&nbsp;517-533, 2018. DOI: <a href="https://doi.org/10.1111/rssa.12272">10.1111/rssa.12272</a>.</p>
+<p>STANTON, J. M. Galton, Pearson, and the peas: a brief history of linear regression for statistics instructors. <strong>Journal of Statistics Education</strong>, v. 9, n.&nbsp;3, 2001. DOI: <a href="https://doi.org/10.1080/10691898.2001.11910537">10.1080/10691898.2001.11910537</a>.</p>
+<p>STIGLER, S. M. Gauss and the invention of least squares. <strong>The Annals of Statistics</strong>, v. 9, n.&nbsp;3, p.&nbsp;465-474, 1981. Disponível em: <a href="https://www.jstor.org/stable/2240811" class="uri">https://www.jstor.org/stable/2240811</a>. Acesso em: 17 dez. 2026.</p>
+<p>TEETS, D.; WHITEHEAD, K. The discovery of Ceres: how Gauss became famous. <strong>Mathematics Magazine</strong>, v. 72, n.&nbsp;2, p.&nbsp;83-93, 1999. DOI: <a href="https://doi.org/10.1080/0025570X.1999.11996710">10.1080/0025570X.1999.11996710</a>.</p>
+<p>YULE, G. U. On the theory of correlation. <strong>Journal of the Royal Statistical Society</strong>, v. 60, n.&nbsp;4, p.&nbsp;812-854, 1897. DOI: <a href="https://doi.org/10.2307/2979746">10.2307/2979746</a>.</p>
+<p>YULE, G. U. An investigation into the causes of changes in pauperism in England, chiefly during the last two intercensal decades (Part I). <strong>Journal of the Royal Statistical Society</strong>, v. 62, n.&nbsp;2, p.&nbsp;249-295, 1899. DOI: <a href="https://doi.org/10.2307/2979889">10.2307/2979889</a>.</p>
+
+
+</section><a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citação</h2><div><div class="quarto-appendix-secondary-label">Por favor, cite este trabalho como:</div><div id="ref-prado2026" class="csl-entry quarto-appendix-citeas" role="listitem">
+PRADO, Alexsandro. <strong>Dos astros às ervilhas: como nasceu a
+regressão linear</strong>. <strong>Blog de Alexsandro Prado</strong>, 17
+dez. 2026. Disponível em: &lt;<a href="https://alexsandroprado.site/blog/posts/origem-regressao-linear/">https://alexsandroprado.site/blog/posts/origem-regressao-linear/</a>&gt;
+</div></div></section></div></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/(?:www\.)?alexsandroprado\.(?:site|github\.io)");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><input type="hidden" id="giscus-base-theme" value="light"><input type="hidden" id="giscus-alt-theme" value="transparent_dark"><script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "alexsandroprado/alexsandroprado.github.io";
+    script.dataset.repoId = "R_kgDOLvpplg";
+    script.dataset.category = "Announcements";
+    script.dataset.categoryId = "DIC_kwDOLvppls4DLO_B";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "pt";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p><span class="marca-rodape">Alexsandro <span class="nome-destaque">Prado</span></span><br>Professor Adjunto · Ciências Contábeis da UFERSA</p>
+</div>   
+    <div class="nav-footer-center">
+<p><a href="../../../blog/index.html">Blog</a> · <a href="../../../ensino/index.html">Ensino</a> · <a href="../../../pesquisa/index.html">Pesquisa</a> · <a href="../../../producao-tecnica/index.html">Produção técnica</a> · <a href="../../../extensao/index.html">Extensão</a> · <a href="../../../parcerias/index.html">Parcerias</a> · <a href="../../../privacidade.html">Privacidade</a><br><span class="rodape-nota"><span class="nw">Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" class="licenca-cc" title="Creative Commons Atribuição 4.0 (CC BY 4.0)" aria-label="Licença Creative Commons Atribuição 4.0 (CC BY 4.0)"><img src="../../../assets/logos/cc-cc.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"><img src="../../../assets/logos/cc-by.svg" alt="" class="cc-icone" width="14" height="14" style="height:1.1em;width:1.1em;vertical-align:-0.22em"></a></span> · <span class="feito-com">Feito com <a href="https://www.r-project.org/" title="R"><img src="../../../assets/logos/r.svg" alt="R" class="logo-r" width="20" height="16" style="height:1.2em;width:auto;vertical-align:-0.3em"></a> e <a href="https://quarto.org/" title="Quarto"><img src="../../../assets/logos/quarto.svg" alt="Quarto" class="logo-quarto" width="56" height="12" style="height:.92em;width:auto;vertical-align:-0.22em"></a></span></span></p>
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Preferências de cookies</a></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+<li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/alexsandroprado">
+      <i class="bi bi-github" role="img" aria-label="GitHub de Alexsandro Prado">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/alexsandroprado/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn de Alexsandro Prado">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.youtube.com/@profalexsandroprado">
+      <i class="bi bi-youtube" role="img" aria-label="Canal de Alexsandro Prado no YouTube">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="../../../index.html#contato">
+      <i class="bi bi-envelope" role="img" aria-label="Contato">
+</i> 
+    </a>
+  </li>  
+</ul>
+</div>
+  </div>
+</footer>
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

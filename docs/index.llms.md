@@ -46,6 +46,14 @@ R tidyverse DuckDB SQL Python Stata Quarto Git
 
 ## Do blog
 
+[![](./blog/posts/origem-regressao-linear/capa.webp)](blog/posts/origem-regressao-linear/index.llms.md)
+
+Econometria
+
+### [Dos astros às ervilhas: como nasceu a regressão linear](blog/posts/origem-regressao-linear/index.llms.md)
+
+17 dez 2026 11 min [Ler ](blog/posts/origem-regressao-linear/index.llms.md)
+
 [![](./blog/posts/datacaged-python/capa.webp)](blog/posts/datacaged-python/index.llms.md)
 
 RPythonMercado de trabalho
@@ -61,14 +69,6 @@ RMercado de trabalho
 ### [Microdados do CAGED no R com o pacote datacaged](blog/posts/datacaged-tutorial/index.llms.md)
 
 16 nov 2026 4 min [Ler ](blog/posts/datacaged-tutorial/index.llms.md)
-
-[![](./blog/posts/mercado-contabil-2026/capa.webp)](blog/posts/mercado-contabil-2026/index.llms.md)
-
-ContabilidadeMercado de trabalho
-
-### [O mercado de trabalho contábil em 2026](blog/posts/mercado-contabil-2026/index.llms.md)
-
-16 nov 2026 7 min [Ler ](blog/posts/mercado-contabil-2026/index.llms.md)
 
 [Todos os posts →](blog/index.llms.md)
 

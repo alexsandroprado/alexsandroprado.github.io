@@ -6,6 +6,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/blog/posts/origem-regressao-linear/index.html",
       "/blog/posts/datacaged-python/index.html",
       "/blog/posts/datacaged-tutorial/index.html",
       "/blog/posts/mercado-contabil-2026/index.html",
@@ -24,6 +25,7 @@
   {
     "listing": "/blog/index.html",
     "items": [
+      "/blog/posts/origem-regressao-linear/index.html",
       "/blog/posts/datacaged-python/index.html",
       "/blog/posts/datacaged-tutorial/index.html",
       "/blog/posts/mercado-contabil-2026/index.html",
