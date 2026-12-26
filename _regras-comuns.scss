@@ -1684,8 +1684,8 @@ main.content > #title-block-header {
 .pt-cab-txt { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
 .pt-tipos { display: flex; flex-wrap: wrap; gap: 0.3rem; .tipo-capes { margin: 0; } }
 
-.pt-selos { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.pt-selo-link { text-decoration: none; }
+.pt-selos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.pt-selo-link { display: inline-flex; line-height: 1; text-decoration: none; }
 
 .pt-selo {
   display: inline-flex;
