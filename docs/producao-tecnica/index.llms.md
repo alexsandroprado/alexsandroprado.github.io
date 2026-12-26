@@ -4,13 +4,13 @@ Os produtos a seguir foram desenvolvidos no âmbito das pesquisas do grupo [GECO
 
 ![Logo hexagonal do pacote datacaged](../images/hex/datacaged.png)
 
-CRANv0.2.3licençaMIT[DOI10.32614/CRAN.package.datacaged](https://doi.org/10.32614/CRAN.package.datacaged)
+INPIBR512026012272-4CRANv0.2.3licençaMIT[DOI10.32614/CRAN.package.datacaged](https://doi.org/10.32614/CRAN.package.datacaged)
 
-Software/AplicativoAbrangência nacional
+Software/AplicativoAbrangência nacionalRegistro no INPI
 
 ### datacaged
 
-Ferramentas para baixar, ler e armazenar os microdados do Cadastro Geral de Empregados e Desempregados (CAGED) em um banco local DuckDB, com suporte ao CAGED antigo (1992 a 2019), ao Novo CAGED (2020 em diante) e aos arquivos de ajustes. É também a base do [Painel do Mercado de Trabalho](#painel-gecomt) do GECOMT.
+Ferramentas para baixar, ler e armazenar os microdados do Cadastro Geral de Empregados e Desempregados (CAGED) em um banco local DuckDB, com suporte ao CAGED antigo (1992 a 2019), ao Novo CAGED (2020 em diante) e aos arquivos de ajustes. É também a base do [Painel do Mercado de Trabalho](#painel-gecomt) do GECOMT. O programa possui registro concedido pelo Instituto Nacional da Propriedade Industrial (INPI), nos termos da Lei nº 9.609/1998 (processo BR512026012272-4, certificado expedido em 15/12/2026), com titularidade da UFERSA e validade de 50 anos.
 
 ``` r
 install.packages("datacaged")
